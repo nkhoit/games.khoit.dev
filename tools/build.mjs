@@ -47,6 +47,11 @@ function buildLink(id, repo, sha) {
   return sha ? `<a href="https://github.com/${repo}/commit/${sha}">Build ${sha.slice(0, 7)}</a>` : '';
 }
 
+const themeSwitch = `<button type="button" class="theme" role="switch" aria-label="Dark mode" aria-checked="false" hidden>
+  <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6 5 5m10 10 1.4 1.4M3.6 16.4 5 15M15 5l1.4-1.4"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M17.8 12A8 8 0 0 1 8 2.2 8 8 0 1 0 17.8 12Z"/></svg>
+</button>`;
+
 export function landing(game, sha) {
   const { id, repo, title, genre, description, controls, url, keys = [] } = game;
   return `<!doctype html>
@@ -55,9 +60,13 @@ export function landing(game, sha) {
   <title>${esc(title)} · Khoi’s Arcade</title>
   <meta name="description" content="${esc(description)}">
   <link rel="icon" href="/pad.svg"><link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
   <script defer src="/arcade.js"></script>
 </head><body><main class="detail">
-  <header><a href="/">← Khoi’s Arcade</a>${repo ? `<a href="https://github.com/${repo}">Source ↗</a>` : ''}</header>
+  <header>
+    <a href="/">← Khoi’s Arcade</a>
+    <div class="actions">${repo ? `<a href="https://github.com/${repo}">Source ↗</a>` : ''}${themeSwitch}</div>
+  </header>
   <div class="hero">
     <video controls muted playsinline loop preload="none" poster="/covers/${id}.webp" src="/clips/${id}.mp4" aria-label="${esc(title)} gameplay"></video>
     <section>
@@ -90,7 +99,8 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     writeFileSync(`dist/${id}/index.html`, landing(game));
     return card(game, i);
   });
-  const html = readFileSync('template.html', 'utf8').replace('<!-- games -->', () => cards.join('\n'));
+  const html = readFileSync('template.html', 'utf8').replace('<!-- theme -->', themeSwitch)
+    .replace('<!-- games -->', () => cards.join('\n'));
   writeFileSync('dist/index.html', html);
   writeFileSync('api/catalog.json', JSON.stringify(origins));
 }

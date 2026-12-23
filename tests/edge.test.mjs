@@ -19,6 +19,8 @@ test('catalog builds without game bundles; landing and play URLs are independent
         assert.ok(page.includes(`href="/${id}/play/"`));
         assert.ok(page.includes(`data-build="${id}"`));
         assert.ok(page.includes('src="/arcade.js"'));
+        assert.equal(page.match(/role="switch"/g)?.length, 1, 'one theme switch per page');
+        assert.ok(page.includes('aria-label="Dark mode"'));
       }
       assert.equal(existsSync(join(dir,'dist',id,'play')),false);
     }
