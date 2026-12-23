@@ -27,6 +27,12 @@
       "headers": {
         "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; img-src 'self' blob: data:; connect-src 'self' blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:"
       }
+    },
+    {
+      "route": "/deadvan/play/*",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:"
+      }
     }
   ]
 }

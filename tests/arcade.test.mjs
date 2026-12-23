@@ -92,3 +92,14 @@ test('package rejects mismatched revisions, escaping names and duplicate files',
   }
   assert.throws(() => validate({sha, files:[file, file]}, sha));
 });
+
+test('Dead Van accepts nested runtime assets only in designated directories', async () => {
+  const { validate } = await import('../tools/fetch-package.mjs');
+  const sha = 'b'.repeat(40);
+  const entry = path => ({path, sha256:'c'.repeat(64), size:123});
+  const bundle = paths => validate({sha, files:['index.html', ...paths].map(entry)}, sha);
+  bundle(['assets/models/vans.glb', 'assets/img/icon.png', 'assets/audio/m-day.ogg', 'assets/img/logo.webp']);
+  for (const name of ['assets/models/../../game.js','assets/audio/test.js','assets/img/.env','assets/img/photo.png.map','assets/other/a.glb','assets//foo.png']) {
+    assert.throws(() => bundle([name]));
+  }
+});

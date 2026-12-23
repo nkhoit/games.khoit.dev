@@ -128,5 +128,51 @@
         "Apply the selected stamp"
       ]
     ]
+  },
+  {
+    "id": "deadvan",
+    "title": "Dead Van",
+    "genre": "Road-trip roguelike",
+    "status": "Playable",
+    "controls": "Desktop · Mouse + keyboard",
+    "description": "Eight nights to the coast. Bolt scavenged junk to your van, then watch it take on the horde.",
+    "deployment": "https://yellow-hill-09e9a6c1e.3.azurestaticapps.net/",
+    "packaged": true,
+    "notes": "Your van doubles as your inventory. A horn can set off noise-sensitive gadgets, but it also calls more dead. Mount gear along the sides to defend one direction, or on the roof to cover every angle.",
+    "credits": [
+      "Three.js and TypeScript",
+      "Models built in Blender · Art generated with Codex",
+      "Sound, music and radio: ElevenLabs"
+    ],
+    "keys": [
+      [
+        "Drag / wheel",
+        "Look around and zoom"
+      ],
+      [
+        "Q / E",
+        "Orbit the van"
+      ],
+      [
+        "R / wheel while dragging",
+        "Rotate long items"
+      ],
+      [
+        "T",
+        "Turn the van"
+      ],
+      [
+        "H",
+        "Sound the horn"
+      ],
+      [
+        "Space / 1–3",
+        "Pause or set night speed"
+      ],
+      [
+        "F",
+        "Floor it at night"
+      ]
+    ]
   }
 ]
