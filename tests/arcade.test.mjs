@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
-import { revision } from '../tools/plan.mjs';
+import api from '../api/builds/index.js';
+const revision = (game, get) => api.revision(game.url, get);
 const fixture = { id: 'test', title: 'Race & Run', genre: 'Racing', controls: 'Keys', status: 'Playable', description: 'Launch!', url: 'https://example.com/', repo: 'nkhoit/test', notes: 'Hello', credits: ['Sound: Test'] };
 
 test('optional prompts are absent until supplied and HTML is escaped', async () => {
@@ -55,21 +56,6 @@ test('a standalone game page preserves the old save link and includes the real b
   assert.doesNotMatch(html, /Original prompt/);
 });
 
-test('only production files are accepted, never source maps or nested host configs', async () => {
-  const { checkFile } = await import('../tools/pack.mjs');
-  for (const name of ['.env','src/main.ts','app.js.map','foo/staticwebapp.config.json','../other.js','.git/data.json']) {
-    assert.throws(() => checkFile(name), name);
-  }
-  for (const name of ['models/test.glb','index.html','assets/app.js','audio/game.ogg']) checkFile(name);
-});
-
-test('sync skips equal manifests, updates on a single change and rejects invalid revisions', async () => {
-  const { needsDeploy } = await import('../tools/plan.mjs');
-  const builds = { race: 'a'.repeat(40), hunt: 'b'.repeat(40) };
-  assert.equal(needsDeploy(builds, { ...builds }), false);
-  assert.equal(needsDeploy(builds, { ...builds, race: 'd'.repeat(40) }), true);
-  assert.throws(() => needsDeploy({ race: null }, builds));
-});
 test('a packaged deployment has a local play link but never links to a private repository', async () => {
   const { card, landing } = await import('../tools/build.mjs');
   const g = { ...fixture, repo: undefined, packaged: true, deployment: 'https://example.com/' };
@@ -78,28 +64,5 @@ test('a packaged deployment has a local play link but never links to a private r
     assert.match(html, /href="\/test\/play\/"/);
     assert.match(html, /Build bbbbbbb/);
     assert.doesNotMatch(html, /github.com|undefined|Source ↗/);
-  }
-});
-
-test('package rejects mismatched revisions, escaping names and duplicate files', async () => {
-  const { validate } = await import('../tools/fetch-package.mjs');
-  const sha = 'b'.repeat(40);
-  const file = { path: 'index.html', sha256: 'c'.repeat(64), size: 130 };
-  validate({ sha, files: [file] }, sha);
-  assert.throws(() => validate({sha: 'a'.repeat(40), files: [file]}, sha));
-  for (const path of ['../bad.js', 'https://other/site.js', 'config.json', 'assets/a.ts', 'art/../../../app.js']) {
-    assert.throws(() => validate({sha, files:[file, {...file,path}]}, sha));
-  }
-  assert.throws(() => validate({sha, files:[file, file]}, sha));
-});
-
-test('Dead Van accepts nested runtime assets only in designated directories', async () => {
-  const { validate } = await import('../tools/fetch-package.mjs');
-  const sha = 'b'.repeat(40);
-  const entry = path => ({path, sha256:'c'.repeat(64), size:123});
-  const bundle = paths => validate({sha, files:['index.html', ...paths].map(entry)}, sha);
-  bundle(['assets/models/vans.glb', 'assets/img/icon.png', 'assets/audio/m-day.ogg', 'assets/img/logo.webp']);
-  for (const name of ['assets/models/../../game.js','assets/audio/test.js','assets/img/.env','assets/img/photo.png.map','assets/other/a.glb','assets//foo.png']) {
-    assert.throws(() => bundle([name]));
   }
 });
