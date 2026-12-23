@@ -21,7 +21,15 @@ export function needsDeploy(next, live) {
   return Object.keys(next).length !== Object.keys(live).length || Object.keys(next).some(id => next[id] !== live[id]);
 }
 
-async function resolve({ id, repo, deployment, pin }) {
+async function resolve({ id, repo, deployment, pin, packaged }) {
+  if (packaged) {
+    if (!/^[a-z][a-z0-9-]*$/.test(id) || !/^https:\/\/[a-z0-9.-]+\.azurestaticapps\.net\/$/.test(deployment) || repo || pin) {
+      throw Error('Invalid standalone game');
+    }
+    const sha = await revision({ url: deployment });
+    if (!sha) throw Error(`Missing build marker: ${id}`);
+    return { id, repo: 'runtime', sha };
+  }
   if (!/^[a-z][a-z0-9-]*$/.test(id) || !/^nkhoit\/[a-zA-Z0-9_-]+$/.test(repo)) throw Error('Unexpected game');
   let sha = pin;
   if (!sha && deployment) {

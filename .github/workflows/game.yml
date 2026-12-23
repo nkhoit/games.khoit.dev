@@ -24,7 +24,8 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - if: inputs.repo != 'runtime'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: ${{ inputs.repo }}
           ref: ${{ inputs.sha }}
@@ -33,7 +34,15 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
+      - name: Verify prebuilt runtime and install its browser test
+        if: inputs.repo == 'runtime'
+        run: |
+          node tools/fetch-package.mjs "$GAME" "$REV"
+          mkdir -p game/tools
+          cp "tools/check-$GAME.mjs" game/tools/check-build.mjs
+          npm install --prefix game --no-save --ignore-scripts --no-fund --no-audit playwright-core@1.66.1
       - name: Test and build the pinned game revision
+        if: inputs.repo != 'runtime'
         working-directory: game
         run: |
           test "$(git rev-parse HEAD)" = "$REV"
