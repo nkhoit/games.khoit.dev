@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
-import { createRequire } from 'node:module';
-const load = createRequire(import.meta.url);
+import { revision } from '../tools/plan.mjs';
 const fixture = { id: 'test', title: 'Race & Run', genre: 'Racing', controls: 'Keys', status: 'Playable', description: 'Launch!', url: 'https://example.com/', repo: 'nkhoit/test', notes: 'Hello', credits: ['Sound: Test'] };
 
 test('optional prompts are absent until supplied and HTML is escaped', async () => {
@@ -22,17 +21,51 @@ test('catalog has unique IDs, playable links and real local media', async () => 
   assert.equal(new Set(games.map(g => g.id)).size, games.length);
   for (const { id, url, repo, deployment } of games) {
     assert.match(id, /^[a-z0-9-]+$/);
-    assert.equal(new URL(url).protocol, 'https:');
-    assert.match(deployment ?? url, /^https:\/\/[a-z0-9.-]+\.(?:azurestaticapps\.net|khoit\.dev)\/$/);
+    if (url) assert.equal(new URL(url).protocol, 'https:');
+    if (deployment) assert.match(deployment, /^https:\/\/[a-z0-9.-]+\.(?:azurestaticapps\.net|khoit\.dev)\/$/);
     assert.match(repo, /^nkhoit\/[\w.-]+$/);
     for (const path of [`public/covers/${id}.webp`, `public/clips/${id}.mp4`]) assert.ok(statSync(path).size > 1024);
   }
 });
 
 test('one offline game or malformed response never supplies a false revision', async () => {
-  const { revision } = load('../api/builds/index.js');
   const sha = 'a'.repeat(40);
   assert.equal(await revision(fixture, async u => { assert.equal(u, 'https://example.com/build.txt'); return new Response(sha + '\n'); }), sha);
   assert.equal(await revision(fixture, async () => new Response('Not a build')), null);
   assert.equal(await revision(fixture, async () => { throw Error('offline'); }), null);
+});
+
+test('the catalog sends players to the arcade, not the legacy origin', async () => {
+  const { card } = await import('../tools/build.mjs');
+  const html = card(fixture, 0, 'e'.repeat(40));
+  assert.match(html, /href="\/test\/"/);
+  assert.match(html, /class="play" href="\/test\/play\/"/);
+  assert.match(html, /Build eeeeeee/);
+  assert.doesNotMatch(html, /class="play" href="https:/);
+});
+
+test('a standalone game page preserves the old save link and includes the real build', async () => {
+  const { landing } = await import('../tools/build.mjs');
+  const html = landing(fixture, 'c'.repeat(40));
+  assert.match(html, /href="\/test\/play\/"/);
+  assert.match(html, /href="https:\/\/example.com\/"/);
+  assert.match(html, /commit\/c{40}/);
+  assert.match(html, /Race &amp; Run/);
+  assert.doesNotMatch(html, /Original prompt/);
+});
+
+test('only production files are accepted, never source maps or nested host configs', async () => {
+  const { checkFile } = await import('../tools/pack.mjs');
+  for (const name of ['.env','src/main.ts','app.js.map','foo/staticwebapp.config.json','../other.js','.git/data.json']) {
+    assert.throws(() => checkFile(name), name);
+  }
+  for (const name of ['models/test.glb','index.html','assets/app.js','audio/game.ogg']) checkFile(name);
+});
+
+test('sync skips equal manifests, updates on a single change and rejects invalid revisions', async () => {
+  const { needsDeploy } = await import('../tools/plan.mjs');
+  const builds = { race: 'a'.repeat(40), hunt: 'b'.repeat(40) };
+  assert.equal(needsDeploy(builds, { ...builds }), false);
+  assert.equal(needsDeploy(builds, { ...builds, race: 'd'.repeat(40) }), true);
+  assert.throws(() => needsDeploy({ race: null }, builds));
 });
