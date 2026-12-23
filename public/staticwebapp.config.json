@@ -40,6 +40,11 @@
       "route": "/deadvan/play",
       "redirect": "/deadvan/play/",
       "statusCode": 301
+    },
+    {
+      "route": "/thelastsummoner/play",
+      "redirect": "/thelastsummoner/play/",
+      "statusCode": 301
     }
   ]
 }
