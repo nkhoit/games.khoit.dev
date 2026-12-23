@@ -1,0 +1,53 @@
+name: Build a mounted game
+on:
+  workflow_call:
+    inputs:
+      id:
+        type: string
+        required: true
+      repo:
+        type: string
+        required: true
+      sha:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GAME: ${{ inputs.id }}
+      REV: ${{ inputs.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ inputs.repo }}
+          ref: ${{ inputs.sha }}
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Test and build the pinned game revision
+        working-directory: game
+        run: |
+          test "$(git rev-parse HEAD)" = "$REV"
+          npm ci
+          npm test
+          VITE_BUILD_SHA="$REV" npm run build
+          rm -f dist/staticwebapp.config.json
+          printf '%s\n' "$REV" > dist/build.txt
+      - name: Start gameplay under its arcade path in Chrome
+        run: node tools/check-mounted.mjs "$GAME" "$REV" game
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ inputs.id }}
+          path: game/dist/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 1

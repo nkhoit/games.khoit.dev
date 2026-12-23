@@ -44,3 +44,20 @@ footer { margin: 35px 0; padding-top: 15px; border-top: 1px solid #c5c3bc; color
   .copy { padding: 16px; } .copy p { min-height: 0; } header, footer { font-size: 11px; } .links,details { margin: 0 16px; }
 }
 @media (prefers-reduced-motion:reduce) { .game, .media video { transition: none; } .game:hover, .game:focus-within { transform: none; } }
+.more { margin: 0 20px 14px; color: #253af3; font-weight: 600; font-size: 14px; }
+.detail .hero { display: grid; grid-template-columns: 1.28fr 1fr; gap: 4%; align-items: center; margin: 40px 0; }
+.hero video { width: 100%; aspect-ratio: 16/9; border: 2px solid; border-radius: 13px; background: #171920; box-shadow: 0 4px #171920; }
+.hero h1 { font-size: clamp(42px, 5vw, 65px); margin: 14px 0 18px; }
+.hero .intro { margin-bottom: 20px; }
+.hero .row { gap: 18px; }
+.hero .row a:last-child:not(.play) { font: 600 12px monospace; color: #253af3; }
+.detail .grid { gap: 5%; padding-top: 18px; border-top: 2px solid; }
+.detail .grid h2 { font-size: 27px; margin-bottom: 16px; }
+dl div { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #deddd6; padding: 8px 0; align-items: baseline; }
+dt { font: bold 14px monospace; } dd { margin: 0; text-align: right; }
+aside { padding: 15px; margin-top: 20px; background: #ebeae3; border-radius: 8px; font-size: 14px; }
+aside a { text-decoration: underline; }
+@media (max-width:730px) {
+  .detail .hero { grid-template-columns: 1fr; gap: 24px; margin: 22px 0; }
+  .detail .grid { gap: 12px; } .more { margin-left: 16px; }
+}

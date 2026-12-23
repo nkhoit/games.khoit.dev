@@ -10,7 +10,41 @@
     "deployment": "https://black-forest-010ffa81e.3.azurestaticapps.net/",
     "repo": "nkhoit/zerogravity",
     "notes": "Halcyon Reach twists through a tunnel, a loop and a corkscrew. The simulation runs at 240 Hz, independent of the display refresh rate. Press N to change the soundtrack mid-race.",
-    "credits": ["Three.js and TypeScript", "Ships and scenery: Blender scripts", "Music and sound effects: ElevenLabs"]
+    "credits": [
+      "Three.js and TypeScript",
+      "Ships and scenery: Blender scripts",
+      "Music and sound effects: ElevenLabs"
+    ],
+    "keys": [
+      [
+        "W / ↑",
+        "Accelerate"
+      ],
+      [
+        "A D / ← →",
+        "Steer"
+      ],
+      [
+        "Q E",
+        "Air brakes"
+      ],
+      [
+        "Space",
+        "Boost"
+      ],
+      [
+        "S / ↓",
+        "Brake"
+      ],
+      [
+        "C",
+        "Change camera"
+      ],
+      [
+        "Esc",
+        "Pause and settings"
+      ]
+    ]
   },
   {
     "id": "harrowtide",
@@ -23,6 +57,42 @@
     "deployment": "https://jolly-mud-09b44a21e.5.azurestaticapps.net/",
     "repo": "nkhoit/harrowtide",
     "notes": "The characters started as concept images. A 3D sculpting pass and Blender scripts turned those images into rigged models. The game layers attacks over running legs so you can keep moving while you fight.",
-    "credits": ["Three.js and TypeScript", "2D art: Codex image generation", "3D: TRELLIS.2, BiRefNet and Blender", "Motion library: Quaternius (CC0)", "Music: synthesized in Python · Sound effects: ElevenLabs"]
+    "credits": [
+      "Three.js and TypeScript",
+      "2D art: Codex image generation",
+      "3D: TRELLIS.2, BiRefNet and Blender",
+      "Motion library: Quaternius (CC0)",
+      "Music: synthesized in Python · Sound effects: ElevenLabs"
+    ],
+    "keys": [
+      [
+        "W A S D",
+        "Move"
+      ],
+      [
+        "Mouse",
+        "Aim"
+      ],
+      [
+        "Left click",
+        "Weapon attack"
+      ],
+      [
+        "Right / middle click",
+        "Skills"
+      ],
+      [
+        "Q E R T F",
+        "More skills"
+      ],
+      [
+        "Space",
+        "Dodge"
+      ],
+      [
+        "Esc",
+        "Gear and pause"
+      ]
+    ]
   }
 ]

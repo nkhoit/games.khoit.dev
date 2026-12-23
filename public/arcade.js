@@ -22,17 +22,3 @@ for (const card of document.querySelectorAll('.game')) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) show(false); });
   new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) show(false); }).observe(card);
 }
-
-// A game can still be played if the deployment metadata is unavailable.
-fetch('/api/builds').then(r => r.json()).then(builds => {
-  for (const card of document.querySelectorAll('.game')) {
-    const sha = builds[card.id];
-    if (!/^[a-f0-9]{40}$/.test(sha)) continue;
-    const source = card.querySelector('.source');
-    const link = document.createElement('a');
-    link.href = `${source.href}/commit/${sha}`;
-    link.textContent = `Build ${sha.slice(0, 7)}`;
-    link.title = `Deployed version of ${card.querySelector('h2').textContent}`;
-    source.before(link);
-  }
-}).catch(() => {});

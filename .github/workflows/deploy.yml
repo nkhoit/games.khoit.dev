@@ -3,30 +3,70 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
 permissions:
   contents: read
 concurrency:
-  group: arcade-production
+  group: arcade-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  publish:
-    if: github.ref == 'refs/heads/main'
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 3
+    outputs:
+      changed: ${{ steps.select.outputs.changed }}
+      matrix: ${{ steps.select.outputs.matrix }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: 22
-      - name: Validate catalog and build static pages
+          node-version: 24
+      - run: node --test tests/*.test.mjs && node --check public/arcade.js
+      - id: select
+        env:
+          SITE_URL: ${{ vars.ARCADE_URL }}
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/plan.mjs >> "$GITHUB_OUTPUT"
+  games:
+    needs: plan
+    if: needs.plan.outputs.changed == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        game: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    uses: ./.github/workflows/game.yml
+    with:
+      id: ${{ matrix.game.id }}
+      repo: ${{ matrix.game.repo }}
+      sha: ${{ matrix.game.sha }}
+  publish:
+    needs: [plan, games]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SITE_URL: ${{ vars.ARCADE_URL }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          path: bundles
+      - name: Assemble and check all revisions
+        env:
+          EXPECTED: ${{ needs.plan.outputs.matrix }}
         run: |
-          node --test tests/*.test.mjs
-          node --check public/arcade.js
           node tools/build.mjs
+          node -e 'const expected = Object.fromEntries(JSON.parse(process.env.EXPECTED).map(g => [g.id,g.sha])); require("node:assert/strict").deepEqual(require("./dist/builds.json"), expected)'
           printf '%s\n' "$GITHUB_SHA" > dist/build.txt
-      - name: Publish static site and read-only revision endpoint
+      - name: Publish arcade and games as one deployment
+        if: github.ref == 'refs/heads/main'
         uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
@@ -37,16 +77,6 @@ jobs:
           skip_app_build: true
           skip_api_build: true
           production_branch: main
-      - name: Check deployed SHA and HTML
-        env:
-          SITE_URL: ${{ vars.ARCADE_URL }}
-        run: |
-          for attempt in {1..18}; do
-            if curl -fsS --max-time 10 "$SITE_URL/build.txt?rev=$GITHUB_SHA" | cmp -s dist/build.txt - &&
-               curl -fsS --max-time 10 "$SITE_URL/?rev=$GITHUB_SHA" | cmp -s dist/index.html -; then
-              echo "Verified $GITHUB_SHA at $SITE_URL"
-              exit 0
-            fi
-            sleep 5
-          done
-          exit 1
+      - name: Verify arcade, landing pages and game entry points
+        if: github.ref == 'refs/heads/main'
+        run: node tools/verify.mjs

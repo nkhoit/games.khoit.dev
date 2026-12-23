@@ -1,12 +1,33 @@
 # Khoi’s Arcade
 
-[games.khoit.dev](https://games.khoit.dev/) is a static catalog. The games run on their own hosts. No analytics, player accounts or database.
+[games.khoit.dev](https://games.khoit.dev/) serves the catalog, each game's `/<id>/` page and its `/<id>/play/` build as one Azure Static Web Apps deployment. No tracking or database. A direct Play link launches the actual files, not an iframe or redirect. The old standalone sites remain available from the game pages because browser settings and records are tied to their original origin.
 
-## Add a game
+## Publishing
 
-1. Add a record to `games.json` with a unique lowercase `id`, `title`, `genre`, `status`, `description`, `controls`, HTTPS `url`, public `repo` (nkhoit/name), `notes` and `credits` list. The optional `prompt` and `duration` strings appear under **Behind the game** only when supplied. Only include text approved for publication.
-2. Add `public/covers/<id>.webp` and a short muted `public/clips/<id>.mp4` (16:9, H.264, yuv420p). Use the game's own footage. Previews play on hover or by button; reduced-motion visitors get the button only.
-3. With Node 22 or newer: `node --test tests/*.test.mjs`, then `node tools/build.mjs` and serve `dist/` over HTTP. No package installation is needed. Links and credits work without JavaScript.
-4. Push to `main` to test, build and deploy via Azure Static Web Apps. The workflow needs the `ARCADE_URL` repository variable and the app-specific `AZURE_STATIC_WEB_APPS_API_TOKEN` secret. Revert on `main` to roll back.
+- On `main` pushes, or a manual **Publish arcade** run on `main`, rebuild the whole site. The scheduled job checks every 15 minutes (GitHub can delay schedules) and skips unchanged combinations. Running manually on a feature branch tests and assembles without publishing.
+- `games.json` is the allowlist. For existing standalone games, `deployment` points to their release host; read its `/build.txt` to follow a deployed commit rather than an untested push. For a new standalone-free game, omit `deployment` and use the public repo's `main` commit. A full `pin` SHA overrides either source for rollback.
+- The reusable `game.yml` workflow checks out each exact revision in a separate runner without the arcade's deployment credentials. Each runs its own tests, build and Chrome gameplay check under the final path. The publishing job assembles only these checked bundles, verifies their SHAs and enforces the Free tier size and file limits before uploading. One failed build blocks the entire update. Only the arcade needs the `ARCADE_URL` variable and `AZURE_STATIC_WEB_APPS_API_TOKEN` secret.
+- `/build.txt` identifies the arcade commit. `/builds.json`, `/api/builds` and `/<id>/play/build.txt` identify the included game revisions. These are snapshots of the shipped files, not live lookups. Check them after a release. Revert the catalog commit or set `pin` and redeploy to roll back.
 
-The build writes `api/catalog.json` from IDs and URLs only. In production, `/api/builds` reads each game's public `/build.txt` and briefly caches the results. A valid deployed commit links to that revision on GitHub. Offline games, invalid responses or a plain static server without the API simply omit the revision links. `/build.txt` on the arcade itself identifies its deployment.
+## Adding a game
+
+1. Review the game for publication: only trusted games can share this origin. Namespace local storage by game and keep service workers scoped to the play path. Require a public `nkhoit/<name>` repo, Node 24, npm lockfile, `npm test`, and `npm run build` producing a self-contained static `dist/` with relative URLs. Embed `VITE_BUILD_SHA` and provide `node tools/check-build.mjs <sha> <url>` that fails if the actual nested production build does not start in Chrome. Check required CSP and MIME types. No extra Azure app or DNS setup is required.
+2. Copy a catalog entry. Use a unique lowercase `id`, `repo`, `title`, `genre`, `status`, `description`, `controls`, `keys` (key/action pairs), `notes` and `credits`. Omit `url` unless there is an old site to link to. Optional `prompt` and `duration` appear only when supplied. Add a WebP cover and short, silent 16:9 H.264 MP4 at `public/covers/<id>.webp` and `public/clips/<id>.mp4`.
+3. Open a PR, check the manual branch build and merge once reviewed. Keep the game repo independent of the arcade. Don't commit game bundles here.
+
+## Local checks
+
+Run `node --test tests/*.test.mjs` and `node tools/plan.mjs` (GitHub CLI required for games without deployment markers). Build each game at the selected commit with `npm ci && npm test && VITE_BUILD_SHA=$(git rev-parse HEAD) npm run build`. From the arcade root:
+
+```sh
+id=zerogravity
+checkout=../zerogravity
+sha=$(git -C "$checkout" rev-parse HEAD)
+node tools/check-mounted.mjs "$id" "$sha" "$checkout"
+mkdir -p "bundles/$id"
+cp -R "$checkout/dist/." "bundles/$id/"
+rm -f "bundles/$id/staticwebapp.config.json"
+printf '%s\n' "$sha" > "bundles/$id/build.txt"
+```
+
+Repeat with a fresh bundle directory for each game. Run `node tools/build.mjs` then serve `dist/` over HTTP. Build metadata and links work without JavaScript. `SITE_URL=https://games.khoit.dev node tools/verify.mjs` checks a matching CI output, including its root `dist/build.txt`.
