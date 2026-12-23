@@ -65,11 +65,14 @@ aside a { text-decoration: underline; }
   .detail .grid { gap: 12px; } .more { margin-left: 16px; }
 }
 @media (min-width: 1050px) {
-  main:has(article:nth-child(3)) { max-width: 1360px; }
-  .grid:has(article:nth-child(3)) { grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; }
+  main:has(article:nth-child(4)) { max-width: 1536px; }
+  .grid:has(article:nth-child(4)) { align-items: stretch; }
   .game .copy { flex: 1; }
   .game .row { margin-top: auto; }
   .game h2 { font-size: clamp(25px,2.6vw,34px); }
   .game .play { white-space: nowrap; }
   .game .links { margin-top: 0; }
+}@media (min-width: 1320px) {
+  .grid:has(article:nth-child(4)) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .game h2 { font-size: clamp(25px,2vw,31px); }
 }

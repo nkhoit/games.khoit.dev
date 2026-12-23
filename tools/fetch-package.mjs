@@ -12,7 +12,7 @@ export function validate(manifest, sha) {
   const seen = new Set();
   let bytes = 0;
   for (const { path, sha256, size } of files) {
-    if (typeof path !== 'string' || !/^(index\.html|(?:assets|audio|art)\/[\w-][\w.-]*\.(?:js|css|woff2?|webp|mp3))$/.test(path) ||
+    if (typeof path !== 'string' || !/^(index\.html|(?:assets|audio|art)\/[\w-][\w.-]*\.(?:js|css|woff2?|webp|mp3)|assets\/(?:models\/[\w-]+\.glb|audio\/[\w-]+\.ogg|img\/[\w-]+\.(?:webp|png)))$/.test(path) ||
         seen.has(path) || !/^[a-f0-9]{64}$/.test(sha256) || !Number.isSafeInteger(size) || size <= 0) {
       throw Error('Invalid runtime entry');
     }
