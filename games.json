@@ -174,5 +174,48 @@
         "Floor it at night"
       ]
     ]
+  },
+  {
+    "id": "thelastsummoner",
+    "title": "The Last Summoner",
+    "genre": "Real-time deckbuilder",
+    "status": "Act I",
+    "controls": "Mouse or landscape touch",
+    "description": "Drag creatures out of your grimoire. Bind the ones that nearly killed you and turn them loose in the next fight.",
+    "deployment": "https://lemon-rock-0cbb5cd1e.3.azurestaticapps.net/",
+    "packaged": true,
+    "notes": "Nine stops across a drowned fen lead to the Shepherd. Time slows while you aim a page. A creature keeps the same habits when you bind it, so watch how it hunts. Progress saves in this browser between stops. Reloading restarts an interrupted fight.",
+    "credits": [
+      "Three.js and TypeScript",
+      "Paintings: Codex · Creatures and scenery: Blender",
+      "Music and sound: ElevenLabs",
+      "Fonts: Jacquard 24, Jersey 15 and Alegreya (SIL Open Font License)"
+    ],
+    "keys": [
+      [
+        "Drag",
+        "Play a page on the field"
+      ],
+      [
+        "Click → click",
+        "Choose a page, then its target"
+      ],
+      [
+        "1–4",
+        "Pick up a page"
+      ],
+      [
+        "X / discard pile",
+        "Discard and draw a replacement for 1 Essence"
+      ],
+      [
+        "Right click / Esc",
+        "Cancel a held page"
+      ],
+      [
+        "Esc",
+        "Open the menu when not holding a page"
+      ]
+    ]
   }
 ]
