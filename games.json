@@ -1,0 +1,28 @@
+[
+  {
+    "id": "zerogravity",
+    "title": "Zerogravity",
+    "genre": "Anti-gravity racing",
+    "status": "Playable",
+    "description": "Three laps, seven rivals, one energy bar. Spend it on boost or save it for the next wall.",
+    "controls": "Keyboard or gamepad",
+    "url": "https://zerogravity.khoit.dev/",
+    "deployment": "https://black-forest-010ffa81e.3.azurestaticapps.net/",
+    "repo": "nkhoit/zerogravity",
+    "notes": "Halcyon Reach twists through a tunnel, a loop and a corkscrew. The simulation runs at 240 Hz, independent of the display refresh rate. Press N to change the soundtrack mid-race.",
+    "credits": ["Three.js and TypeScript", "Ships and scenery: Blender scripts", "Music and sound effects: ElevenLabs"]
+  },
+  {
+    "id": "harrowtide",
+    "title": "Harrowtide",
+    "genre": "Horde survival RPG",
+    "status": "Playable",
+    "description": "Pick a hero, stack relics, and survive the drowned shore until the Harrow King rises.",
+    "controls": "Keyboard + mouse",
+    "url": "https://harrowtide.khoit.dev/",
+    "deployment": "https://jolly-mud-09b44a21e.5.azurestaticapps.net/",
+    "repo": "nkhoit/harrowtide",
+    "notes": "The characters started as concept images. A 3D sculpting pass and Blender scripts turned those images into rigged models. The game layers attacks over running legs so you can keep moving while you fight.",
+    "credits": ["Three.js and TypeScript", "2D art: Codex image generation", "3D: TRELLIS.2, BiRefNet and Blender", "Motion library: Quaternius (CC0)", "Music: synthesized in Python · Sound effects: ElevenLabs"]
+  }
+]
