@@ -7,7 +7,7 @@ const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').repl
 
 export function card(game, index, sha) {
   const { id, title, genre, status, controls, url, repo, description } = game;
-  if (!/^[a-z0-9-]+$/.test(id) || !/^nkhoit\/[\w.-]+$/.test(repo) || (url && new URL(url).protocol !== 'https:')) {
+  if (!/^[a-z0-9-]+$/.test(id) || (!game.packaged && !/^nkhoit\/[\w.-]+$/.test(repo)) || (url && new URL(url).protocol !== 'https:')) {
     throw Error('Invalid game: ' + id);
   }
   return `<article class="game" id="${id}">
@@ -29,7 +29,7 @@ export function card(game, index, sha) {
       <summary>Behind the game</summary>
       ${notesBlock(game)}
     </details>
-    <div class="links"><span>${esc(status)}</span>${buildLink(repo, sha)}<a class="source" href="https://github.com/${repo}">Source ↗</a></div>
+    <div class="links"><span>${esc(status)}</span>${buildLink(repo, sha)}${repo ? `<a class="source" href="https://github.com/${repo}">Source ↗</a>` : ''}</div>
   </article>`;
 }
 
@@ -44,6 +44,7 @@ function notesBlock({ notes, duration, prompt, credits }) {
 }
 
 function buildLink(repo, sha) {
+  if (!repo && sha) return `<small>Build ${sha.slice(0, 7)}</small>`;
   return sha ? `<a href="https://github.com/${repo}/commit/${sha}">Build ${sha.slice(0, 7)}</a>` : '';
 }
 
@@ -56,7 +57,7 @@ export function landing(game, sha) {
   <meta name="description" content="${esc(description)}">
   <link rel="icon" href="/pad.svg"><link rel="stylesheet" href="/style.css">
 </head><body><main class="detail">
-  <header><a href="/">← Khoi’s Arcade</a><a href="https://github.com/${repo}">Source ↗</a></header>
+  <header><a href="/">← Khoi’s Arcade</a>${repo ? `<a href="https://github.com/${repo}">Source ↗</a>` : ''}</header>
   <div class="hero">
     <video controls muted playsinline loop preload="none" poster="/covers/${id}.webp" src="/clips/${id}.mp4" aria-label="${esc(title)} gameplay"></video>
     <section>

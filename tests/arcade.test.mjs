@@ -19,11 +19,12 @@ test('catalog has unique IDs, playable links and real local media', async () => 
   const games = JSON.parse(readFileSync('games.json'));
   assert.ok(games.length >= 2);
   assert.equal(new Set(games.map(g => g.id)).size, games.length);
-  for (const { id, url, repo, deployment } of games) {
+  for (const { id, url, repo, deployment, packaged } of games) {
     assert.match(id, /^[a-z0-9-]+$/);
     if (url) assert.equal(new URL(url).protocol, 'https:');
     if (deployment) assert.match(deployment, /^https:\/\/[a-z0-9.-]+\.(?:azurestaticapps\.net|khoit\.dev)\/$/);
-    assert.match(repo, /^nkhoit\/[\w.-]+$/);
+    if (packaged) { assert.ok(deployment); assert.equal(repo, undefined); }
+    else assert.match(repo, /^nkhoit\/[\w.-]+$/);
     for (const path of [`public/covers/${id}.webp`, `public/clips/${id}.mp4`]) assert.ok(statSync(path).size > 1024);
   }
 });
@@ -68,4 +69,26 @@ test('sync skips equal manifests, updates on a single change and rejects invalid
   assert.equal(needsDeploy(builds, { ...builds }), false);
   assert.equal(needsDeploy(builds, { ...builds, race: 'd'.repeat(40) }), true);
   assert.throws(() => needsDeploy({ race: null }, builds));
+});
+test('a packaged deployment has a local play link but never links to a private repository', async () => {
+  const { card, landing } = await import('../tools/build.mjs');
+  const g = { ...fixture, repo: undefined, packaged: true, deployment: 'https://example.com/' };
+  const sha = 'b'.repeat(40);
+  for (const html of [card(g, 2, sha), landing(g, sha)]) {
+    assert.match(html, /href="\/test\/play\/"/);
+    assert.match(html, /Build bbbbbbb/);
+    assert.doesNotMatch(html, /github.com|undefined|Source ↗/);
+  }
+});
+
+test('package rejects mismatched revisions, escaping names and duplicate files', async () => {
+  const { validate } = await import('../tools/fetch-package.mjs');
+  const sha = 'b'.repeat(40);
+  const file = { path: 'index.html', sha256: 'c'.repeat(64), size: 130 };
+  validate({ sha, files: [file] }, sha);
+  assert.throws(() => validate({sha: 'a'.repeat(40), files: [file]}, sha));
+  for (const path of ['../bad.js', 'https://other/site.js', 'config.json', 'assets/a.ts', 'art/../../../app.js']) {
+    assert.throws(() => validate({sha, files:[file, {...file,path}]}, sha));
+  }
+  assert.throws(() => validate({sha, files:[file, file]}, sha));
 });

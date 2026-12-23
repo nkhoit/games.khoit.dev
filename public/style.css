@@ -47,6 +47,9 @@ footer { margin: 35px 0; padding-top: 15px; border-top: 1px solid #c5c3bc; color
 .more { margin: 0 20px 14px; color: #253af3; font-weight: 600; font-size: 14px; }
 .detail .hero { display: grid; grid-template-columns: 1.28fr 1fr; gap: 4%; align-items: center; margin: 40px 0; }
 .hero video { width: 100%; aspect-ratio: 16/9; border: 2px solid; border-radius: 13px; background: #171920; box-shadow: 0 4px #171920; }
+.hero section { min-width: 0; }
+#wunderwaffenamt h2, .hero h1 { overflow-wrap: anywhere; }
+.detail:has(video[src*="wunderwaffenamt"]) h1 { font-size: clamp(25px, 4.4vw, 48px); }
 .hero h1 { font-size: clamp(42px, 5vw, 65px); margin: 14px 0 18px; }
 .hero .intro { margin-bottom: 20px; }
 .hero .row { gap: 18px; }
@@ -60,4 +63,13 @@ aside a { text-decoration: underline; }
 @media (max-width:730px) {
   .detail .hero { grid-template-columns: 1fr; gap: 24px; margin: 22px 0; }
   .detail .grid { gap: 12px; } .more { margin-left: 16px; }
+}
+@media (min-width: 1050px) {
+  main:has(article:nth-child(3)) { max-width: 1360px; }
+  .grid:has(article:nth-child(3)) { grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; }
+  .game .copy { flex: 1; }
+  .game .row { margin-top: auto; }
+  .game h2 { font-size: clamp(25px,2.6vw,34px); }
+  .game .play { white-space: nowrap; }
+  .game .links { margin-top: 0; }
 }

@@ -15,6 +15,10 @@
 2. Copy a catalog entry. Use a unique lowercase `id`, `repo`, `title`, `genre`, `status`, `description`, `controls`, `keys` (key/action pairs), `notes` and `credits`. Omit `url` unless there is an old site to link to. Optional `prompt` and `duration` appear only when supplied. Add a WebP cover and short, silent 16:9 H.264 MP4 at `public/covers/<id>.webp` and `public/clips/<id>.mp4`.
 3. Open a PR, check the manual branch build and merge once reviewed. Keep the game repo independent of the arcade. Don't commit game bundles here.
 
+## Runtime-only publications
+
+A game with private source can publish its **public compiled runtime** from its own Azure host. Set `packaged: true`, give `deployment` as an HTTPS Azure Static Web Apps URL, omit `repo` and `pin`, and supply `tools/check-<id>.mjs`. Its `arcade.json` contains `sha` and `files` (path, size in bytes, SHA-256). The arcade downloads only allowed runtime paths from that origin, verifies the files against the selected revision, and exercises them in Chrome under the arcade path. Never put private source or credentials in the runtime. For local testing run the runtime steps from `.github/workflows/game.yml` in a fresh checkout instead of cloning the game.
+
 ## Local checks
 
 Run `node --test tests/*.test.mjs` and `node tools/plan.mjs` (GitHub CLI required for games without deployment markers). Build each game at the selected commit with `npm ci && npm test && VITE_BUILD_SHA=$(git rev-parse HEAD) npm run build`. From the arcade root:

@@ -94,5 +94,39 @@
         "Gear and pause"
       ]
     ]
+  },
+  {
+    "id": "wunderwaffenamt",
+    "title": "Wunderwaffenamt",
+    "genre": "Historical management",
+    "status": "Prototype",
+    "controls": "Desktop · Mouse + keyboard",
+    "description": "Berlin, 1942. Decide what to sign, who pays the price, and what you’ll tell the tribunal in 1947.",
+    "deployment": "https://zealous-mushroom-0b88e4c1e.3.azurestaticapps.net/",
+    "packaged": true,
+    "notes": "This six-month story puts you behind a desk in Nazi Germany. The firms and characters are fictional. The game deals with forced labour, deportation and war crimes. Designed for a desktop window of at least 1280 × 720. Progress saves in this browser.",
+    "credits": [
+      "PixiJS and TypeScript",
+      "Illustrations: Codex image generation",
+      "Sound: ElevenLabs"
+    ],
+    "keys": [
+      [
+        "Mouse",
+        "Open documents and choose actions"
+      ],
+      [
+        "Drag header",
+        "Move a document"
+      ],
+      [
+        "A / R",
+        "Select approval or rejection stamp"
+      ],
+      [
+        "Click paper",
+        "Apply the selected stamp"
+      ]
+    ]
   }
 ]
