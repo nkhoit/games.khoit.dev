@@ -22,3 +22,18 @@ for (const card of document.querySelectorAll('.game')) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) show(false); });
   new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) show(false); }).observe(card);
 }
+// Use the same URL prefix as the player. A failed game must not block the others.
+for (const slot of document.querySelectorAll('[data-build]')) {
+  const { build: id, repo } = slot.dataset;
+  fetch(`/${id}/play/build.txt`, { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(8000) })
+    .then(async response => {
+      if (!response.ok) return;
+      const sha = (await response.text()).trim();
+      if (!/^[a-f0-9]{40}$/.test(sha)) return;
+      const badge = document.createElement(repo ? 'a' : 'small');
+      if (repo) badge.href = `https://github.com/${repo}/commit/${sha}`;
+      badge.textContent = `Build ${sha.slice(0, 7)}`;
+      badge.title = sha;
+      slot.replaceWith(badge);
+    }).catch(() => {});
+}

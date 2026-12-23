@@ -1,12 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 
-const manifest = readFileSync('dist/builds.json', 'utf8');
-const files = ['index.html', 'builds.json', 'build.txt', ...Object.keys(JSON.parse(manifest)).flatMap(id => [
-  `${id}/index.html`, `${id}/play/index.html`, `${id}/play/build.txt`
-])];
+const games = JSON.parse(readFileSync('games.json', 'utf8'));
+const files = ['index.html', 'build.txt', ...games.map(({id}) => `${id}/index.html`)];
 const expected = new Map(files.map(f => [f.replace(/index\.html$/, ''), readFileSync(`dist/${f}`, 'utf8')]));
-expected.set('api/builds', manifest);
 for (let attempt = 0; attempt < 15; attempt++) {
   try {
     await Promise.all([...expected].map(async ([path, value]) => {
@@ -15,7 +12,7 @@ for (let attempt = 0; attempt < 15; attempt++) {
       const r = await fetch(url, { signal: AbortSignal.timeout(12000) });
       if (!r.ok || (await r.text()).trim() !== value.trim()) throw Error(`${path || '/'}: ${r.status} or unexpected contents`);
     }));
-    console.log(`Verified ${expected.size} live paths`, manifest);
+    console.log(`Verified ${expected.size} live catalog paths`);
     process.exit(0);
   } catch (e) {
     console.warn(e.message);

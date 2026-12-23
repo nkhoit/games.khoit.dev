@@ -1,13 +1,11 @@
-import { cpSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { cpSync, readFileSync, writeFileSync, rmSync, mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-
-import { pack, checkSize } from './pack.mjs';
 
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 export function card(game, index, sha) {
   const { id, title, genre, status, controls, url, repo, description } = game;
-  if (!/^[a-z0-9-]+$/.test(id) || (!game.packaged && !/^nkhoit\/[\w.-]+$/.test(repo)) || (url && new URL(url).protocol !== 'https:')) {
+  if (!/^[a-z0-9-]+$/.test(id) || ((repo || !game.packaged) && !/^nkhoit\/[\w.-]+$/.test(repo)) || (url && new URL(url).protocol !== 'https:')) {
     throw Error('Invalid game: ' + id);
   }
   return `<article class="game" id="${id}">
@@ -29,7 +27,7 @@ export function card(game, index, sha) {
       <summary>Behind the game</summary>
       ${notesBlock(game)}
     </details>
-    <div class="links"><span>${esc(status)}</span>${buildLink(repo, sha)}${repo ? `<a class="source" href="https://github.com/${repo}">Source ↗</a>` : ''}</div>
+    <div class="links"><span>${esc(status)}</span>${buildLink(id, repo, sha)}${repo ? `<a class="source" href="https://github.com/${repo}">Source ↗</a>` : ''}</div>
   </article>`;
 }
 
@@ -43,7 +41,8 @@ function notesBlock({ notes, duration, prompt, credits }) {
       </div>`;
 }
 
-function buildLink(repo, sha) {
+function buildLink(id, repo, sha) {
+  if (!sha) return `<span hidden data-build="${id}"${repo ? ` data-repo="${esc(repo)}"` : ''}></span>`;
   if (!repo && sha) return `<small>Build ${sha.slice(0, 7)}</small>`;
   return sha ? `<a href="https://github.com/${repo}/commit/${sha}">Build ${sha.slice(0, 7)}</a>` : '';
 }
@@ -56,6 +55,7 @@ export function landing(game, sha) {
   <title>${esc(title)} · Khoi’s Arcade</title>
   <meta name="description" content="${esc(description)}">
   <link rel="icon" href="/pad.svg"><link rel="stylesheet" href="/style.css">
+  <script defer src="/arcade.js"></script>
 </head><body><main class="detail">
   <header><a href="/">← Khoi’s Arcade</a>${repo ? `<a href="https://github.com/${repo}">Source ↗</a>` : ''}</header>
   <div class="hero">
@@ -64,7 +64,7 @@ export function landing(game, sha) {
       <div class="meta">${esc(genre)} · ${esc(game.status)}</div>
       <h1>${esc(title)}<i>.</i></h1>
       <p class="intro">${esc(description)}</p>
-      <div class="row"><a class="play" href="/${id}/play/">Play now ▸</a>${buildLink(repo, sha)}</div>
+      <div class="row"><a class="play" href="/${id}/play/">Play now ▸</a>${buildLink(id, repo, sha)}</div>
     </section>
   </div>
   <div class="grid">
@@ -78,19 +78,19 @@ export function landing(game, sha) {
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const games = JSON.parse(readFileSync('games.json', 'utf8'));
-  const builds = {};
+  const origins = {};
   rmSync('dist', { recursive: true, force: true });
   cpSync('public', 'dist', { recursive: true });
   const cards = games.map((game, i) => {
     const { id } = game;
-    const sha = pack(id);
-    builds[id] = sha;
-    writeFileSync(`dist/${id}/index.html`, landing(game, sha));
-    return card(game, i, sha);
+    if (!/^[a-z][a-z0-9-]*$/.test(id) || id in origins || id === 'api' ||
+        !/^https:\/\/[a-z0-9.-]+\.azurestaticapps\.net\/$/.test(game.deployment)) throw Error(`Invalid route: ${id}`);
+    origins[id] = game.deployment;
+    mkdirSync(`dist/${id}`);
+    writeFileSync(`dist/${id}/index.html`, landing(game));
+    return card(game, i);
   });
   const html = readFileSync('template.html', 'utf8').replace('<!-- games -->', () => cards.join('\n'));
   writeFileSync('dist/index.html', html);
-  writeFileSync('dist/builds.json', JSON.stringify(builds));
-  writeFileSync('api/catalog.json', JSON.stringify(builds));
-  checkSize('dist');
+  writeFileSync('api/catalog.json', JSON.stringify(origins));
 }

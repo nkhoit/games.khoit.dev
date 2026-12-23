@@ -13,26 +13,33 @@
     ".glb": "model/gltf-binary",
     ".mp3": "audio/mpeg",
     ".ogg": "audio/ogg",
-    ".webp": "image/webp"
+    ".webp": "image/webp",
+    ".mp4": "video/mp4"
   },
   "routes": [
     {
-      "route": "/harrowtide/play/*",
-      "headers": {
-        "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'"
-      }
+      "route": "/builds.json",
+      "rewrite": "/api/builds"
     },
     {
-      "route": "/wunderwaffenamt/play/*",
-      "headers": {
-        "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; img-src 'self' blob: data:; connect-src 'self' blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:"
-      }
+      "route": "/zerogravity/play",
+      "redirect": "/zerogravity/play/",
+      "statusCode": 301
     },
     {
-      "route": "/deadvan/play/*",
-      "headers": {
-        "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:"
-      }
+      "route": "/harrowtide/play",
+      "redirect": "/harrowtide/play/",
+      "statusCode": 301
+    },
+    {
+      "route": "/wunderwaffenamt/play",
+      "redirect": "/wunderwaffenamt/play/",
+      "statusCode": 301
+    },
+    {
+      "route": "/deadvan/play",
+      "redirect": "/deadvan/play/",
+      "statusCode": 301
     }
   ]
 }
