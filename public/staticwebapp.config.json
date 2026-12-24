@@ -45,6 +45,11 @@
       "route": "/thelastsummoner/play",
       "redirect": "/thelastsummoner/play/",
       "statusCode": 301
+    },
+    {
+      "route": "/tiltbreaker/play",
+      "redirect": "/tiltbreaker/play/",
+      "statusCode": 301
     }
   ]
 }

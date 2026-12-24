@@ -217,5 +217,47 @@
         "Open the menu when not holding a page"
       ]
     ]
+  },
+  {
+    "id": "tiltbreaker",
+    "title": "Tiltbreaker",
+    "genre": "Monster pinball",
+    "status": "Prototype",
+    "controls": "Desktop · Keyboard",
+    "description": "Watch Mother Latch’s eyes. Catch the ball she spits back, then shoot it straight down her throat for the jackpot.",
+    "deployment": "https://mango-sand-0071f951e.4.azurestaticapps.net/",
+    "packaged": true,
+    "notes": "Every point hurts the monster. Survive three hunts against variants of Mother Latch and spend bone in the workshop between fights. Bolt her jaw onto an outlane to rescue a lost ball, or take the bone instead. Knock down all three targets to light the multiball ramp.",
+    "credits": [
+      "Three.js and TypeScript",
+      "Models: Blender · Textures: Codex and Aseprite",
+      "Audio: procedural synthesis and ElevenLabs"
+    ],
+    "keys": [
+      [
+        "← / →",
+        "Left and right flippers (also Z and /, or F and J)"
+      ],
+      [
+        "Space / ↓",
+        "Hold to pull the plunger, release to launch"
+      ],
+      [
+        "A / D / W",
+        "Nudge left, right or up"
+      ],
+      [
+        "Arrows / Enter",
+        "Choose and confirm a contract or workshop item"
+      ],
+      [
+        "Esc",
+        "Put an item back"
+      ],
+      [
+        "M",
+        "Mute or unmute"
+      ]
+    ]
   }
 ]
