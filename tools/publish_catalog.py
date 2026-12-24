@@ -46,7 +46,9 @@ def publish():
     pages = {'index.html','privacy/index.html','build.txt',*(g['id']+'/index.html' for g in games)}
     assets = {'theme.js','pad.svg','style.css','arcade.js','library.js'}
     for game in games:
-        assets.update({'covers/'+game['id']+'.webp', 'clips/'+game['id']+'.mp4'})
+        slug = game['id']
+        assets.update({f'covers/{slug}.webp', f'clips/{slug}.mp4', f'clips/{slug}-small.mp4',
+                       f'covers/{slug}-480.webp', f'covers/{slug}-768.webp'})
     names = pages | assets | {f'catalog-assets/{sha}/{f}' for f in assets}
     if (root/'build.txt').read_text().strip() != sha: raise ValueError('Marker mismatch')
     for key in names:

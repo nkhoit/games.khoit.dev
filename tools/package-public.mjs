@@ -8,7 +8,7 @@ const pages=['index.html','privacy/index.html'];
 const files=['arcade.js','library.js','theme.js','style.css','pad.svg'];
 for(const {id} of games){
   if(!/^[a-z][a-z0-9-]*$/.test(id)||['api','admin','privacy','catalog-assets','stats'].includes(id)) throw Error('Invalid catalog id');
-  files.push(`covers/${id}.webp`,`clips/${id}.mp4`);
+  files.push(`covers/${id}.webp`,`clips/${id}.mp4`,`covers/${id}-480.webp`,`covers/${id}-768.webp`,`clips/${id}-small.mp4`);
   pages.push(`${id}/index.html`);
 }
 const output='catalog-blob',prefix=`catalog-assets/${sha}/`;
@@ -22,8 +22,10 @@ for(const f of files){
 }
 for(const page of pages){
   const dest=join(output,page);mkdirSync(dirname(dest),{recursive:true});
-  const html=readFileSync(join('dist',page),'utf8').replace(/(src|poster|href)="\/([^"?#]+)"/g,
-    (text,attr,path)=>files.includes(path)?`${attr}="/${prefix}${path}"`:text);
+  const version = path => files.includes(path) ? `/${prefix}${path}` : `/${path}`;
+  const html=readFileSync(join('dist',page),'utf8')
+    .replace(/(src|data-small|poster|href)="\/([^"?#]+)"/g, (_,attr,path)=>`${attr}="${version(path)}"`)
+    .replace(/srcset="[^"]+"/g, value=>value.replace(/\/(covers\/[\w-]+\.webp)\s/g, (_,path)=>version(path)+' '));
   writeFileSync(dest,html);
 }
 writeFileSync(join(output,'build.txt'),sha+'\n');
