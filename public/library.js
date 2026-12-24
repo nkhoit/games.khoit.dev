@@ -1,4 +1,6 @@
-export function updatedAt(header) {
+export function updatedAt(header, releaseTime) {
+  const release = Date.parse(releaseTime);
+  if (Number.isFinite(release)) return release;
   const time = Date.parse(header);
   return Number.isFinite(time) ? time : null;
 }

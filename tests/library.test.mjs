@@ -42,3 +42,19 @@ test('genre and mechanic intersect with free text and can be cleared', async () 
   assert.ok(!matches(game, {genre:'Survival', mechanic:'Auto-battle'}));
   assert.ok(!matches(game, {genre:'Strategy', mechanic:'Pinball'}));
 });
+test('Blob origins must use the exact arcade account and matching game container', async () => {
+  const { validOrigin } = await import('../tools/build.mjs');
+  const url = 'https://khoitgamesprod.blob.core.windows.net/tiltbreaker/';
+  assert.ok(validOrigin('tiltbreaker', url));
+  assert.ok(!validOrigin('deadvan', url));
+  assert.ok(!validOrigin('tiltbreaker', url.replace('khoitgamesprod', 'other')));
+  assert.ok(!validOrigin('tiltbreaker', url + '../'));
+});
+
+test('a verified migration preserves game time, with last-modified as fallback', async () => {
+  const { updatedAt } = await import('../public/library.js');
+  const original = '2026-12-23T15:00:24Z';
+  const upload = 'Thu, 24 Dec 2026 16:51:59 GMT';
+  assert.equal(updatedAt(upload, original), Date.parse(original));
+  assert.equal(updatedAt(upload, 'invalid'), Date.parse(upload));
+});

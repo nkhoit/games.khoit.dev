@@ -313,5 +313,58 @@
       "Pinball",
       "Upgrades"
     ]
+  },
+  {
+    "id": "hairpinheat",
+    "title": "Hairpin Heat",
+    "genre": "Downhill street racing",
+    "status": "Playable",
+    "controls": "Desktop · Keyboard or gamepad",
+    "description": "Seven rivals, one road down Tsuzura Pass. Spend Heat on the straight or shove a rival into the guardrail.",
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/hairpinheat/",
+    "packaged": true,
+    "notes": "Race from the summit lookout to the river bridge. First across wins, no matter how many takedowns you score. Chase a personal best in time trial or share a keyboard in split-screen.",
+    "credits": [
+      "Three.js and TypeScript · Cars built in Blender",
+      "Artwork: Codex image generation",
+      "Music and sound: ChatGPT Sound and Web Audio synthesis"
+    ],
+    "keys": [
+      [
+        "W A S D / arrows",
+        "Accelerate, steer and brake"
+      ],
+      [
+        "Space",
+        "Handbrake"
+      ],
+      [
+        "Shift",
+        "Spend Heat"
+      ],
+      [
+        "C / R",
+        "Look back / return to the road"
+      ],
+      [
+        "Tab / Esc",
+        "Skip the crash shot / pause"
+      ],
+      [
+        "Split-screen",
+        "P1: WASD, Space, left Shift. P2: arrows, period or right Ctrl, right Shift."
+      ]
+    ],
+    "genres": [
+      "Racing",
+      "Arcade"
+    ],
+    "mechanics": [
+      "Drifting",
+      "Boost",
+      "Split-screen",
+      "Takedowns"
+    ],
+    "published": "2026-12-24T17:39:41Z"
   }
 ]

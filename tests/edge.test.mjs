@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { validOrigin } from '../tools/build.mjs';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, existsSync, rmSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -46,7 +47,7 @@ test('catalog emits the public origin allowlist and canonical play slashes', () 
   assert.equal(config.routes.find(r => r.route === '/builds.json')?.rewrite, '/api/builds');
   for (const {id, deployment} of JSON.parse(readFileSync('games.json'))) {
     assert.equal(config.routes.find(r => r.route === `/${id}/play`)?.redirect, `/${id}/play/`);
-    assert.match(deployment, /^https:\/\/[a-z0-9.-]+\.azurestaticapps\.net\/$/);
+    assert.ok(validOrigin(id, deployment));
   }
 });
 

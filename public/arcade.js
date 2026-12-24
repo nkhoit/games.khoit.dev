@@ -39,7 +39,7 @@ async function loadRelease(slot) {
   if (repo) badge.href = `https://github.com/${repo}/commit/${sha}`;
   badge.textContent = `Build ${sha.slice(0, 7)}`;
   badge.title = sha;
-  const updated = updatedAt(response.headers.get('Last-Modified'));
+  const updated = updatedAt(response.headers.get('Last-Modified'), response.headers.get('x-ms-meta-gameupdated'));
   if (updated !== null) {
     const time = slot.closest('.game, .hero').querySelector('.updated time');
     time.dateTime = new Date(updated).toISOString();
