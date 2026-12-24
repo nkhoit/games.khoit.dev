@@ -55,7 +55,7 @@ function display() {
   const link=el('a','Azure Cost Management ↗');link.href='https://portal.azure.com/#view/Microsoft_Azure_CostManagement/Menu/~/costanalysis';bill.append(link);
   const rank=$('sort').value;list.sort((a,b)=>b[rank]-a[rank]);$('table').replaceChildren();
   for(const g of list){
-    const details=el('details'),head=el('summary'),pic=el('img');pic.src='/covers/'+g.id+'.webp';pic.alt='';head.append(pic);
+    const details=el('details'),head=el('summary'),pic=el('img');pic.src=g.cover || '/covers/'+g.id+'.webp';pic.alt='';head.append(pic);
     const live=builds[g.id];
     for(const [value,label] of [[g.title,live?.slice(0,7)||'No marker'],[int(g.plays),'Starts'],[bytes(g.bytes),'Launch data'],[money(g.estimate),'Est. cost']]){
       const cell=el('span');cell.append(el('b',value),el('small',label));head.append(cell);

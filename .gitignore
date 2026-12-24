@@ -6,3 +6,5 @@
 /stats/node_modules/
 /stats/catalog.json
 /stats/*.zip
+/catalog-blob/
+/catalog-service/
