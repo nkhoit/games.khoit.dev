@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { validOrigin } from '../tools/build.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import api from '../api/builds/index.js';
@@ -23,7 +24,7 @@ test('catalog has unique IDs, playable links and real local media', async () => 
   for (const { id, url, repo, deployment, packaged } of games) {
     assert.match(id, /^[a-z0-9-]+$/);
     if (url) assert.equal(new URL(url).protocol, 'https:');
-    if (deployment) assert.match(deployment, /^https:\/\/[a-z0-9.-]+\.(?:azurestaticapps\.net|khoit\.dev)\/$/);
+    if (deployment) assert.ok(validOrigin(id, deployment));
     if (packaged) { assert.ok(deployment); assert.equal(repo, undefined); }
     else assert.match(repo, /^nkhoit\/[\w.-]+$/);
     for (const path of [`public/covers/${id}.webp`, `public/clips/${id}.mp4`]) assert.ok(statSync(path).size > 1024);

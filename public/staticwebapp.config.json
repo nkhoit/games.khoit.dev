@@ -50,6 +50,11 @@
       "route": "/tiltbreaker/play",
       "redirect": "/tiltbreaker/play/",
       "statusCode": 301
+    },
+    {
+      "route": "/hairpinheat/play",
+      "redirect": "/hairpinheat/play/",
+      "statusCode": 301
     }
   ]
 }

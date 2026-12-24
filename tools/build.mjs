@@ -99,6 +99,11 @@ export function landing(game, sha) {
 </main></body></html>`;
 }
 
+export function validOrigin(id, url) {
+  return url === `https://khoitgamesprod.blob.core.windows.net/${id}/` ||
+    /^https:\/\/[a-z0-9.-]+\.azurestaticapps\.net\/$/.test(url);
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const games = JSON.parse(readFileSync('games.json', 'utf8'));
   const origins = {};
@@ -107,7 +112,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const cards = games.toSorted((a, b) => b.published.localeCompare(a.published)).map((game, i) => {
     const { id } = game;
     if (!/^[a-z][a-z0-9-]*$/.test(id) || id in origins || id === 'api' ||
-        !/^https:\/\/[a-z0-9.-]+\.azurestaticapps\.net\/$/.test(game.deployment)) throw Error(`Invalid route: ${id}`);
+        !validOrigin(id, game.deployment)) throw Error(`Invalid route: ${id}`);
     origins[id] = game.deployment;
     mkdirSync(`dist/${id}`);
     writeFileSync(`dist/${id}/index.html`, landing(game));
