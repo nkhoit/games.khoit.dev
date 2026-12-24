@@ -1,0 +1,24 @@
+name: Arcade traffic snapshot
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --quiet azure-data-tables==12.7.0 azure-identity==1.27.1
+      - uses: azure/login@514eba5804f0f7e4d1ff10eb33856fe14bc5f3f2
+        with:
+          client-id: ${{ vars.ARCADE_METRICS_CLIENT_ID }}
+          tenant-id: ${{ vars.ARCADE_METRICS_TENANT_ID }}
+          subscription-id: ${{ vars.ARCADE_METRICS_SUBSCRIPTION }}
+      - run: python3 stats/traffic.py

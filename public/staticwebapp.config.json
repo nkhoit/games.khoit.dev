@@ -18,6 +18,22 @@
   },
   "routes": [
     {
+      "route": "/api/report",
+      "allowedRoles": [
+        "authenticated"
+      ],
+      "headers": {
+        "Cache-Control": "private, no-store"
+      }
+    },
+    {
+      "route": "/admin/*",
+      "headers": {
+        "Cache-Control": "private, no-store",
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
       "route": "/builds.json",
       "rewrite": "/api/builds"
     },

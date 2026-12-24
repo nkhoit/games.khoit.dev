@@ -3,3 +3,6 @@
 /node_modules/
 /bundles/
 /game/
+/stats/node_modules/
+/stats/catalog.json
+/stats/*.zip
