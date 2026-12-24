@@ -9,6 +9,7 @@ const bytes = x => x==null?'—':x>=1e9?(x/1e9).toFixed(2)+' GB':x>=1e6?(x/1e6).
 function el(tag,text,cls) {
   const e=document.createElement(tag); if (text!=null) e.textContent=text;if(cls)e.className=cls;return e;
 }
+const starts = n => `${int(n)} ${n===1?'start':'starts'}`;
 const avg = g => g.samples ? Math.round(g.seconds/g.samples)+'s' : '—';
 let data,games,builds;
 function display() {
@@ -53,17 +54,18 @@ function display() {
     if(Date.now()-Date.parse(data.bill.updated)>86400000)note('Billing sync delayed since '+stamp(data.bill.updated)+'.',true);
   }else bill.append(el('p','No billing snapshot yet.'));
   const link=el('a','Azure Cost Management ↗');link.href='https://portal.azure.com/#view/Microsoft_Azure_CostManagement/Menu/~/costanalysis';bill.append(link);
-  const rank=$('sort').value;list.sort((a,b)=>b[rank]-a[rank]);$('table').replaceChildren();
+  $('downloads').textContent=totals.plays ? `${bytes(totals.avgBytes)} per start · ${bytes(totals.bytes)} across ${starts(totals.plays)}` : 'No launch downloads recorded yet.';
+  const rank=$('sort').value;list.sort((a,b)=>(b[rank]??-1)-(a[rank]??-1));$('table').replaceChildren();
   for(const g of list){
     const details=el('details'),head=el('summary'),pic=el('img');pic.src=g.cover || '/covers/'+g.id+'.webp';pic.alt='';head.append(pic);
     const live=builds[g.id];
-    for(const [value,label] of [[g.title,live?.slice(0,7)||'No marker'],[int(g.plays),'Starts'],[bytes(g.bytes),'Launch data'],[money(g.estimate),'Est. cost']]){
+    for(const [value,label] of [[g.title,live?.slice(0,7)||'No marker'],[int(g.plays),g.plays===1?'Start':'Starts'],[bytes(g.avgBytes),'Per start'],[money(g.estimate),'Est. cost']]){
       const cell=el('span');cell.append(el('b',value),el('small',label));head.append(cell);
     }
     const extra=el('div',null,'extra');
-    extra.append(el('p',`${int(g.back)} returning starts · ${int(g.touch)} touch · ${int(g.plays-g.touch)} other · ${avg(g)} avg. visible (${int(g.samples)} samples)`),
-      el('p',`${bytes(g.bytes)} observed at launch · ${int(g.requests)} requests · ${money(g.estimate)} estimated variable cost`));
-    const revs=new Set([live,...Object.keys(g.releases)]);for(const sha of revs)if(sha)extra.append(el('div',`${sha.slice(0,7)}${sha===live?' · LIVE':''} — ${int(g.releases[sha]||0)} starts`,'mono'));
+    extra.append(el('p',`${int(g.back)} returning starts · ${int(g.touch)} touch · ${int(g.plays-g.touch)} other · ${avg(g)} avg. visible (${int(g.samples)} ${g.samples===1?'sample':'samples'})`),
+      el('p',`${bytes(g.avgBytes)} per start · ${bytes(g.bytes)} observed at launch · ${int(g.requests)} requests · ${money(g.estimate)} estimated variable cost`));
+    const revs=new Set([live,...Object.keys(g.releases)]);for(const sha of revs)if(sha)extra.append(el('div',`${sha.slice(0,7)}${sha===live?' · LIVE':''} — ${starts(g.releases[sha]||0)} · ${bytes(g.byBuild[sha]?.avgBytes)} / start`,'mono'));
     details.append(head,extra);$('table').append(details);
   }
 }

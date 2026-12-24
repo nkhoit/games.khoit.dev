@@ -24,6 +24,10 @@ test('public Blob package versions assets without shipping admin, authentication
    assert.ok(read('privacy/index.html').includes(`/${prefix}style.css`));
    for(const {id} of games){
     const page=read(id+'/index.html');
+    for (const name of [`covers/${id}-480.webp`,`covers/${id}-768.webp`,`clips/${id}-small.mp4`]) {
+      assert.ok(html.includes('/'+prefix+name));
+      assert.deepEqual(readFileSync(join(dir,'catalog-blob',prefix,name)), readFileSync(join(dir,'public',name)));
+    }
     for(const file of [`covers/${id}.webp`,`clips/${id}.mp4`]){
      assert.ok(page.includes('/'+prefix+file));assert.ok(html.includes('/'+prefix+file));
      assert.deepEqual(readFileSync(join(dir,'catalog-blob',prefix,file)),readFileSync(join(dir,'public',file)));

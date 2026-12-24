@@ -23,8 +23,10 @@ export function card(game, index, sha) {
   return `<article class="game" id="${id}">
     <div class="media">
       <a href="/${id}/" aria-label="About ${esc(title)}" tabindex="-1">
-        <img src="/covers/${id}.webp" alt="" width="1104" height="621">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-src="/clips/${id}.mp4"></video>
+        <img src="/covers/${id}.webp" alt="" width="1104" height="621" decoding="async"${index >= 2 ? ' loading="lazy"' : ''}
+             srcset="/covers/${id}-480.webp 480w, /covers/${id}-768.webp 768w, /covers/${id}.webp 1104w"
+             sizes="(max-width: 730px) 90vw, (max-width: 1319px) 45vw, (max-width: 1536px) 23vw, 335px">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-src="/clips/${id}.mp4" data-small="/clips/${id}-small.mp4"></video>
       </a>
       <button hidden type="button" aria-label="Preview ${esc(title)}" aria-pressed="false">▶ Preview</button>
     </div>

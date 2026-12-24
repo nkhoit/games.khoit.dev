@@ -5,9 +5,15 @@ for (const card of document.querySelectorAll('.game')) {
   const video = card.querySelector('video');
   const button = card.querySelector('button');
   button.hidden = false;
+  let hoverTimer;
+  const cancelHover = () => clearTimeout(hoverTimer);
   const show = active => {
+    cancelHover();
     if (active) {
-      if (!video.src) video.src = video.dataset.src;
+      if (!video.src) {
+        const compact = matchMedia('(max-width: 575px)').matches || navigator.connection?.saveData;
+        video.src = compact && video.dataset.small ? video.dataset.small : video.dataset.src;
+      }
       video.play().catch(() => { if (video.paused) show(false); });
     } else {
       video.pause();
@@ -19,7 +25,13 @@ for (const card of document.querySelectorAll('.game')) {
   video.addEventListener('playing', () => { if (!video.paused) video.classList.add('playing'); });
   video.addEventListener('error', () => { show(false); button.hidden = true; });
   button.addEventListener('click', () => show(video.paused));
-  card.addEventListener('pointerenter', e => { if (hover.matches && e.pointerType === 'mouse') show(true); });
+  card.addEventListener('pointerenter', e => {
+    cancelHover();
+    if (!hover.matches || e.pointerType !== 'mouse' || navigator.connection?.saveData) return;
+    hoverTimer = setTimeout(() => {
+      if (card.matches(':hover') && hover.matches && !document.hidden && video.paused) show(true);
+    }, 250);
+  });
   card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') show(false); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) show(false); });
   new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) show(false); }).observe(card);
@@ -27,19 +39,33 @@ for (const card of document.querySelectorAll('.game')) {
 // The playable build and its timestamp must come from the same response.
 const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
 const clock = new Intl.DateTimeFormat('en-US', { timeStyle: 'short' });
-async function loadRelease(slot) {
+async function releaseList() {
+  try {
+    const r = await fetch('/api/builds?details=1', {
+      cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(5500),
+    });
+    if (r.ok) return await r.json();
+  } catch { /* A failed service need not hide independently published markers. */ }
+  return null;
+}
+async function loadRelease(slot, rows) {
   const { build: id, repo } = slot.dataset;
-  const response = await fetch(`/${id}/play/build.txt`, {
-    cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(8000),
-  });
-  if (!response.ok) return;
-  const sha = (await response.text()).trim();
-  if (!/^[a-f0-9]{40}$/.test(sha)) return;
+  let {sha,updated:stamp} = rows?.[id] || {};
+  if (!/^[a-f0-9]{40}$/.test(sha)) {
+    const r = await fetch(`/${id}/play/build.txt`, {
+      cache: 'no-store', redirect:'error', signal:AbortSignal.timeout(4000),
+    });
+    if (!r.ok) return;
+    sha = (await r.text()).trim();
+    if (!/^[a-f0-9]{40}$/.test(sha)) return;
+    const value = updatedAt(r.headers.get('Last-Modified'),r.headers.get('x-ms-meta-gameupdated'));
+    stamp = value === null ? null : new Date(value).toISOString();
+  }
   const badge = document.createElement(repo ? 'a' : 'small');
   if (repo) badge.href = `https://github.com/${repo}/commit/${sha}`;
   badge.textContent = `Build ${sha.slice(0, 7)}`;
   badge.title = sha;
-  const updated = updatedAt(response.headers.get('Last-Modified'), response.headers.get('x-ms-meta-gameupdated'));
+  const updated = updatedAt(stamp);
   if (updated !== null) {
     const time = slot.closest('.game, .hero').querySelector('.updated time');
     time.dateTime = new Date(updated).toISOString();
@@ -50,7 +76,10 @@ async function loadRelease(slot) {
   slot.replaceWith(badge);
 }
 
-const releases = Promise.allSettled([...document.querySelectorAll('[data-build]')].map(loadRelease));
+const slots = [...document.querySelectorAll('[data-build]')];
+// A landing page needs only its own current marker, not every game.
+const releases = (slots.length > 1 ? releaseList() : Promise.resolve(null))
+  .then(rows => Promise.allSettled(slots.map(slot => loadRelease(slot, rows))));
 const browse = document.querySelector('.browse');
 if (browse) setupLibrary(browse);
 
