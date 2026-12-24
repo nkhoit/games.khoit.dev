@@ -364,5 +364,66 @@
       "Takedowns"
     ],
     "published": "2026-12-24T17:39:41Z"
+  },
+  {
+    "id": "lastritesexpress",
+    "title": "Last Rites Express",
+    "genre": "Railway survival roguelike",
+    "status": "First playable leg",
+    "controls": "Desktop · Mouse and keyboard",
+    "description": "The dead are chasing the last train out of Osaka. Swap your cars, rig a chain reaction and keep the engine alive all the way to Kyoto.",
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/lastritesexpress/",
+    "packaged": true,
+    "notes": "This is the first playable crossing, not the full campaign. Rearrange a freight car and shrine car in the yard, give Tomoe a berth or travel alone, then see how the same ambush plays out with a different train.",
+    "credits": [
+      "Three.js and TypeScript · Models built in Blender",
+      "Title art, portraits and crests: OpenAI image generation",
+      "Sound synthesised in code"
+    ],
+    "keys": [
+      [
+        "Drag / R",
+        "Mount equipment and rotate it in the yard"
+      ],
+      [
+        "Drag a nameplate",
+        "Change the order of the cars"
+      ],
+      [
+        "W / S",
+        "Raise or lower the regulator"
+      ],
+      [
+        "Click a device",
+        "Kick it during the crossing"
+      ],
+      [
+        "H / F / U",
+        "Whistle, overdrive or uncouple"
+      ],
+      [
+        "Space / 1 / 2 / 3",
+        "Pause or choose half, normal or double time"
+      ],
+      [
+        "Tab / wheel",
+        "Inspect a car or zoom"
+      ],
+      [
+        "M",
+        "Toggle sound"
+      ]
+    ],
+    "genres": [
+      "Survival",
+      "Strategy",
+      "Roguelike"
+    ],
+    "mechanics": [
+      "Inventory",
+      "Auto-battle",
+      "Resource management"
+    ],
+    "published": "2026-12-24T19:29:59Z"
   }
 ]
