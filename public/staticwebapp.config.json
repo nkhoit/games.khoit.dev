@@ -71,6 +71,11 @@
       "route": "/hairpinheat/play",
       "redirect": "/hairpinheat/play/",
       "statusCode": 301
+    },
+    {
+      "route": "/lastritesexpress/play",
+      "redirect": "/lastritesexpress/play/",
+      "statusCode": 301
     }
   ]
 }
