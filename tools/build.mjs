@@ -117,6 +117,9 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     writeFileSync(`dist/${id}/index.html`, landing(game));
     return card(game, i);
   });
+  const admin = readFileSync('public/admin/index.html','utf8').replace('<!-- theme -->', themeSwitch);
+  writeFileSync('dist/admin/index.html', admin);
+  writeFileSync('dist/admin/games.json', JSON.stringify(games.map(({id,title})=>({id,title}))));
   const html = readFileSync('template.html', 'utf8').replace('<!-- theme -->', themeSwitch)
     .replace('<!-- games -->', () => cards.join('\n'));
   writeFileSync('dist/index.html', html);
