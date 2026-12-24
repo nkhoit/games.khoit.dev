@@ -3,6 +3,18 @@ import { pathToFileURL } from 'node:url';
 
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
+const day = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+
+function metadata(game) {
+  if (!game.published) return '';
+  const tag = (field, name) => `<a data-tag="${field}" href="/?${field}=${encodeURIComponent(name)}">${esc(name)}</a>`;
+  return `<div class="tags">${game.genres.map(name => tag('genre', name)).join('')}${game.mechanics.map(name => tag('mechanic', name)).join('')}</div>
+    <div class="dates">
+      <span class="updated" hidden>Updated <time></time></span>
+      <span>Published <time class="published" datetime="${esc(game.published)}" title="First listed on the arcade · ${esc(game.published)}">${day.format(new Date(game.published))}</time></span>
+    </div>`;
+}
+
 export function card(game, index, sha) {
   const { id, title, genre, status, controls, url, repo, description } = game;
   if (!/^[a-z0-9-]+$/.test(id) || ((repo || !game.packaged) && !/^nkhoit\/[\w.-]+$/.test(repo)) || (url && new URL(url).protocol !== 'https:')) {
@@ -17,9 +29,10 @@ export function card(game, index, sha) {
       <button hidden type="button" aria-label="Preview ${esc(title)}" aria-pressed="false">▶ Preview</button>
     </div>
     <div class="copy">
-      <div class="meta"><span>${esc(genre)}</span><b>${String(index+1).padStart(2,'0')}</b></div>
+      <div class="meta"><span>${esc(genre)}</span></div>
       <h2><a href="/${id}/">${esc(title)}</a></h2>
       <p>${esc(description)}</p>
+      ${metadata(game)}
       <div class="row"><a class="play" href="/${id}/play/" aria-label="Play ${esc(title)}">Play ▸</a><span>${esc(controls)}</span></div>
     </div>
     <a class="more" href="/${id}/">Game details &amp; controls →</a>
@@ -61,7 +74,7 @@ export function landing(game, sha) {
   <meta name="description" content="${esc(description)}">
   <link rel="icon" href="/pad.svg"><link rel="stylesheet" href="/style.css">
   <script src="/theme.js"></script>
-  <script defer src="/arcade.js"></script>
+  <script type="module" src="/arcade.js"></script>
 </head><body><main class="detail">
   <header>
     <a href="/">← Khoi’s Arcade</a>
@@ -73,6 +86,7 @@ export function landing(game, sha) {
       <div class="meta">${esc(genre)} · ${esc(game.status)}</div>
       <h1>${esc(title)}<i>.</i></h1>
       <p class="intro">${esc(description)}</p>
+      ${metadata(game)}
       <div class="row"><a class="play" href="/${id}/play/">Play now ▸</a>${buildLink(id, repo, sha)}</div>
     </section>
   </div>
@@ -90,7 +104,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const origins = {};
   rmSync('dist', { recursive: true, force: true });
   cpSync('public', 'dist', { recursive: true });
-  const cards = games.map((game, i) => {
+  const cards = games.toSorted((a, b) => b.published.localeCompare(a.published)).map((game, i) => {
     const { id } = game;
     if (!/^[a-z][a-z0-9-]*$/.test(id) || id in origins || id === 'api' ||
         !/^https:\/\/[a-z0-9.-]+\.azurestaticapps\.net\/$/.test(game.deployment)) throw Error(`Invalid route: ${id}`);

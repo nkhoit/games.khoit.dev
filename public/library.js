@@ -1,0 +1,19 @@
+export function updatedAt(header) {
+  const time = Date.parse(header);
+  return Number.isFinite(time) ? time : null;
+}
+
+export function ordering(sort) {
+  return (a, b) => {
+    const title = a.title.localeCompare(b.title, 'en');
+    if (sort === 'title') return title;
+    const published = b.published - a.published || title;
+    if (sort === 'published') return published;
+    return (b.updated ?? -1) - (a.updated ?? -1) || published;
+  };
+}
+
+export function matches(game, { genre, mechanic, q = '' }) {
+  return (!genre || game.genres.includes(genre)) && (!mechanic || game.mechanics.includes(mechanic)) &&
+    [game.title, game.genre, ...game.genres, ...game.mechanics].join(' ').toLowerCase().includes(q.trim().toLowerCase());
+}

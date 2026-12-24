@@ -1,3 +1,5 @@
+import { matches, ordering, updatedAt } from './library.js';
+
 const hover = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
 for (const card of document.querySelectorAll('.game')) {
   const video = card.querySelector('video');
@@ -22,18 +24,123 @@ for (const card of document.querySelectorAll('.game')) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) show(false); });
   new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) show(false); }).observe(card);
 }
-// Use the same URL prefix as the player. A failed game must not block the others.
-for (const slot of document.querySelectorAll('[data-build]')) {
+// The playable build and its timestamp must come from the same response.
+const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
+const clock = new Intl.DateTimeFormat('en-US', { timeStyle: 'short' });
+async function loadRelease(slot) {
   const { build: id, repo } = slot.dataset;
-  fetch(`/${id}/play/build.txt`, { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(8000) })
-    .then(async response => {
-      if (!response.ok) return;
-      const sha = (await response.text()).trim();
-      if (!/^[a-f0-9]{40}$/.test(sha)) return;
-      const badge = document.createElement(repo ? 'a' : 'small');
-      if (repo) badge.href = `https://github.com/${repo}/commit/${sha}`;
-      badge.textContent = `Build ${sha.slice(0, 7)}`;
-      badge.title = sha;
-      slot.replaceWith(badge);
-    }).catch(() => {});
+  const response = await fetch(`/${id}/play/build.txt`, {
+    cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) return;
+  const sha = (await response.text()).trim();
+  if (!/^[a-f0-9]{40}$/.test(sha)) return;
+  const badge = document.createElement(repo ? 'a' : 'small');
+  if (repo) badge.href = `https://github.com/${repo}/commit/${sha}`;
+  badge.textContent = `Build ${sha.slice(0, 7)}`;
+  badge.title = sha;
+  const updated = updatedAt(response.headers.get('Last-Modified'));
+  if (updated !== null) {
+    const time = slot.closest('.game, .hero').querySelector('.updated time');
+    time.dateTime = new Date(updated).toISOString();
+    time.textContent = `${date.format(updated)} · ${clock.format(updated)}`;
+    time.title = `Game deployed ${new Date(updated).toLocaleString()}`;
+    time.parentElement.hidden = false;
+  }
+  slot.replaceWith(badge);
+}
+
+const releases = Promise.allSettled([...document.querySelectorAll('[data-build]')].map(loadRelease));
+const browse = document.querySelector('.browse');
+if (browse) setupLibrary(browse);
+
+function setupLibrary(panel) {
+  const grid = document.querySelector('#games');
+  const sort = panel.querySelector('#sort');
+  const genre = panel.querySelector('#genre');
+  const mechanic = panel.querySelector('#mechanic');
+  const search = panel.querySelector('#search');
+  const clear = panel.querySelector('#clear');
+  const count = panel.querySelector('#count');
+  const empty = document.querySelector('#empty');
+  const rows = [...grid.children].map(el => {
+    const labels = field => [...el.querySelectorAll(`[data-tag="${field}"]`)].map(a => a.textContent);
+    return {
+      el, title: el.querySelector('h2').textContent, genre: el.querySelector('.meta').textContent,
+      genres: labels('genre'), mechanics: labels('mechanic'),
+      published: Date.parse(el.querySelector('.published').dateTime), updated: null,
+    };
+  });
+  function options(select, field) {
+    const tags = new Set(rows.flatMap(row => row[field]));
+    for (const label of [...tags].sort()) select.add(new Option(label, label));
+  }
+  options(genre, 'genres');
+  options(mechanic, 'mechanics');
+
+  function reorder() {
+    rows.sort(ordering(sort.value));
+    for (const [i, row] of rows.entries()) {
+      if (grid.children[i] !== row.el) grid.insertBefore(row.el, grid.children[i]);
+    }
+  }
+  function filter() {
+    const fields = { genre: genre.value, mechanic: mechanic.value, q: search.value };
+    let total = 0;
+    for (const row of rows) {
+      row.el.hidden = !matches(row, fields);
+      if (!row.el.hidden) total++;
+    }
+    empty.hidden = total !== 0;
+    clear.hidden = !Object.values(fields).some(Boolean);
+    count.textContent = clear.hidden ? `${total} games` : `${total} of ${rows.length} games`;
+    for (const a of grid.querySelectorAll('[data-tag]')) {
+      a.classList.toggle('active', fields[a.dataset.tag] === a.textContent);
+    }
+  }
+  function change() {
+    filter();
+    const url = new URL(location.href);
+    const state = {q: search.value, genre: genre.value, mechanic: mechanic.value, sort: sort.value === 'updated' ? '' : sort.value};
+    for (const [key, value] of Object.entries(state)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    if (url.protocol !== 'file:') history.replaceState(null, '', url);
+  }
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    search.value = params.get('q') || '';
+    for (const field of [genre, mechanic, sort]) {
+      field.value = params.get(field.id) || '';
+      if (field.selectedIndex < 0) field.selectedIndex = 0;
+    }
+    reorder();
+    filter();
+  }
+  search.addEventListener('input', change);
+  for (const field of [genre, mechanic]) field.addEventListener('change', change);
+  sort.addEventListener('change', () => { reorder(); change(); });
+  clear.addEventListener('click', () => {
+    search.value = genre.value = mechanic.value = '';
+    change();
+    search.focus({preventScroll:true});
+  });
+  grid.addEventListener('click', e => {
+    const tag = e.target.closest('[data-tag]');
+    if (!tag || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const field = tag.dataset.tag === 'genre' ? genre : mechanic;
+    field.value = field.value === tag.textContent ? '' : tag.textContent;
+    change();
+    field.focus({preventScroll:true});
+    panel.scrollIntoView({block:'nearest'});
+  });
+  restore();
+  panel.hidden = false;
+  window.addEventListener('pageshow', e => { if (e.persisted) restore(); });
+  releases.then(() => {
+    for (const row of rows) row.updated = updatedAt(row.el.querySelector('.updated time').dateTime);
+    if (sort.value === 'updated') reorder();
+  });
 }

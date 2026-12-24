@@ -102,11 +102,45 @@ aside a { text-decoration: underline; }
   main:has(article:nth-child(4)) { max-width: 1536px; }
   .grid:has(article:nth-child(4)) { align-items: stretch; }
   .game .copy { flex: 1; }
-  .game .row { margin-top: auto; }
+  .game .tags { margin-top: auto; }
   .game h2 { font-size: clamp(25px,2.6vw,34px); }
   .game .play { white-space: nowrap; }
   .game .links { margin-top: 0; }
-}@media (min-width: 1320px) {
+}
+@media (min-width: 1320px) {
   .grid:has(article:nth-child(4)) { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .game h2 { font-size: clamp(25px,2vw,31px); }
+}
+/* Browsing works on the generated cards; links still work without scripts. */
+[hidden] { display: none !important; }
+.tools { display: grid; grid-template-columns: minmax(200px,2fr) repeat(3,minmax(0,1fr)); gap: 14px; }
+.tools label { color: var(--muted); font: 600 11px/1.4 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em; }
+.tools input, .tools select {
+  display: block; width: 100%; min-width: 0; margin: 6px 0 0; padding: 0 12px;
+  border: 1px solid var(--edge); border-radius: 8px; background: var(--card); color: var(--ink);
+  font: 550 16px system-ui; height: 44px;
+}
+.tools select { cursor: pointer; }
+.tools input::placeholder { color: var(--muted); font-weight: 400; }
+.feedback { min-height: 48px; display: flex; gap: 16px; align-items: center; font: 600 13px system-ui; color: var(--muted); }
+#clear { background: none; border: 0; color: var(--accent); padding: 10px 0; font: inherit; cursor: pointer; }
+#clear:hover { text-decoration: underline; }
+#empty { border: 1px dashed var(--edge); border-radius: 10px; padding: 32px 18px; text-align: center; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 12px; }
+.tags a { background: var(--panel); border-radius: 5px; padding: 5px 8px; font: 600 12px/1.3 system-ui; color: var(--secondary); }
+.tags a[data-tag="genre"] { background: color-mix(in srgb, var(--accent) 10%, var(--card)); color: var(--accent); }
+.tags a:hover, .tags a.active { background: var(--action); color: white; text-decoration: none; }
+.dates { font-size: 12px; color: var(--muted); margin-bottom: 16px; line-height: 1.6; }
+.dates span { display: block; }
+.updated { color: var(--ink); font-weight: 600; }
+@media (max-width: 960px) {
+  .tools { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .tools .sort { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 480px) {
+  .tools { gap: 10px; }
+  .search, .tools .sort { grid-column: 1 / -1; grid-row: auto; }
+  .tools select { padding: 0 4px; text-overflow: ellipsis; }
+  .tools .sort { display: flex; align-items:center; gap: 12px; white-space: nowrap; }
+  .tools .sort select { margin: 0; }
 }

@@ -44,6 +44,15 @@
         "Esc",
         "Pause and settings"
       ]
+    ],
+    "published": "2026-12-23T01:30:04Z",
+    "genres": [
+      "Racing",
+      "Arcade"
+    ],
+    "mechanics": [
+      "Boost",
+      "Air brakes"
     ]
   },
   {
@@ -93,6 +102,15 @@
         "Esc",
         "Gear and pause"
       ]
+    ],
+    "published": "2026-12-23T01:30:04Z",
+    "genres": [
+      "Action",
+      "Survival"
+    ],
+    "mechanics": [
+      "Hordes",
+      "Upgrades"
     ]
   },
   {
@@ -127,6 +145,15 @@
         "Click paper",
         "Apply the selected stamp"
       ]
+    ],
+    "published": "2026-12-23T04:24:06Z",
+    "genres": [
+      "Management",
+      "Strategy"
+    ],
+    "mechanics": [
+      "Choices",
+      "Resource management"
     ]
   },
   {
@@ -173,6 +200,15 @@
         "F",
         "Floor it at night"
       ]
+    ],
+    "published": "2026-12-23T13:32:40Z",
+    "genres": [
+      "Survival",
+      "Roguelike"
+    ],
+    "mechanics": [
+      "Inventory",
+      "Auto-battle"
     ]
   },
   {
@@ -216,6 +252,15 @@
         "Esc",
         "Open the menu when not holding a page"
       ]
+    ],
+    "published": "2026-12-23T19:44:46Z",
+    "genres": [
+      "Strategy",
+      "Roguelike"
+    ],
+    "mechanics": [
+      "Deckbuilding",
+      "Auto-battle"
     ]
   },
   {
@@ -258,6 +303,15 @@
         "M",
         "Mute or unmute"
       ]
+    ],
+    "published": "2026-12-24T02:26:19Z",
+    "genres": [
+      "Arcade",
+      "Roguelike"
+    ],
+    "mechanics": [
+      "Pinball",
+      "Upgrades"
     ]
   }
 ]
