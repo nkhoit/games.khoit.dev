@@ -100,8 +100,7 @@ export function landing(game, sha) {
 }
 
 export function validOrigin(id, url) {
-  return url === `https://khoitgamesprod.blob.core.windows.net/${id}/` ||
-    /^https:\/\/[a-z0-9.-]+\.azurestaticapps\.net\/$/.test(url);
+  return /^[a-z][a-z0-9-]*$/.test(id) && url === `https://khoitgamesprod.blob.core.windows.net/${id}/`;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

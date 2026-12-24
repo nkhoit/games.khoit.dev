@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { card, landing } from '../tools/build.mjs';
+import { card, landing, validOrigin } from '../tools/build.mjs';
 
 const games = JSON.parse(readFileSync('games.json'));
 
@@ -42,8 +42,8 @@ test('genre and mechanic intersect with free text and can be cleared', async () 
   assert.ok(!matches(game, {genre:'Survival', mechanic:'Auto-battle'}));
   assert.ok(!matches(game, {genre:'Strategy', mechanic:'Pinball'}));
 });
+
 test('Blob origins must use the exact arcade account and matching game container', async () => {
-  const { validOrigin } = await import('../tools/build.mjs');
   const url = 'https://khoitgamesprod.blob.core.windows.net/tiltbreaker/';
   assert.ok(validOrigin('tiltbreaker', url));
   assert.ok(!validOrigin('deadvan', url));
@@ -57,4 +57,13 @@ test('a verified migration preserves game time, with last-modified as fallback',
   const upload = 'Thu, 24 Dec 2026 16:51:59 GMT';
   assert.equal(updatedAt(upload, original), Date.parse(original));
   assert.equal(updatedAt(upload, 'invalid'), Date.parse(upload));
+});
+
+test('each arcade game uses only its dedicated Blob container and the arcade play URL', () => {
+  for (const game of games) {
+    assert.equal(game.deployment, `https://khoitgamesprod.blob.core.windows.net/${game.id}/`);
+    assert.equal(game.url, undefined);
+    assert.doesNotMatch(landing(game), /Open the original version/);
+  }
+  assert.equal(validOrigin('tiltbreaker', 'https://other.azurestaticapps.net/'), false);
 });

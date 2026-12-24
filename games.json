@@ -6,8 +6,7 @@
     "status": "Playable",
     "description": "Three laps, seven rivals, one energy bar. Spend it on boost or save it for the next wall.",
     "controls": "Keyboard or gamepad",
-    "url": "https://zerogravity.khoit.dev/",
-    "deployment": "https://black-forest-010ffa81e.3.azurestaticapps.net/",
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/zerogravity/",
     "repo": "nkhoit/zerogravity",
     "notes": "Halcyon Reach twists through a tunnel, a loop and a corkscrew. The simulation runs at 240 Hz, independent of the display refresh rate. Press N to change the soundtrack mid-race.",
     "credits": [
@@ -62,8 +61,7 @@
     "status": "Playable",
     "description": "Pick a hero, stack relics, and survive the drowned shore until the Harrow King rises.",
     "controls": "Keyboard + mouse",
-    "url": "https://harrowtide.khoit.dev/",
-    "deployment": "https://jolly-mud-09b44a21e.5.azurestaticapps.net/",
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/harrowtide/",
     "repo": "nkhoit/harrowtide",
     "notes": "The characters started as concept images. A 3D sculpting pass and Blender scripts turned those images into rigged models. The game layers attacks over running legs so you can keep moving while you fight.",
     "credits": [
@@ -120,7 +118,7 @@
     "status": "Prototype",
     "controls": "Desktop · Mouse + keyboard",
     "description": "Berlin, 1942. Decide what to sign, who pays the price, and what you’ll tell the tribunal in 1947.",
-    "deployment": "https://zealous-mushroom-0b88e4c1e.3.azurestaticapps.net/",
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/wunderwaffenamt/",
     "packaged": true,
     "notes": "This six-month story puts you behind a desk in Nazi Germany. The firms and characters are fictional. The game deals with forced labour, deportation and war crimes. Designed for a desktop window of at least 1280 × 720. Progress saves in this browser.",
     "credits": [
@@ -163,7 +161,7 @@
     "status": "Playable",
     "controls": "Desktop · Mouse + keyboard",
     "description": "Eight nights to the coast. Bolt scavenged junk to your van, then watch it take on the horde.",
-    "deployment": "https://yellow-hill-09e9a6c1e.3.azurestaticapps.net/",
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/deadvan/",
     "packaged": true,
     "notes": "Your van doubles as your inventory. A horn can set off noise-sensitive gadgets, but it also calls more dead. Mount gear along the sides to defend one direction, or on the roof to cover every angle.",
     "credits": [
@@ -218,7 +216,7 @@
     "status": "Act I",
     "controls": "Mouse or landscape touch",
     "description": "Drag creatures out of your grimoire. Bind the ones that nearly killed you and turn them loose in the next fight.",
-    "deployment": "https://lemon-rock-0cbb5cd1e.3.azurestaticapps.net/",
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/thelastsummoner/",
     "packaged": true,
     "notes": "Nine stops across a drowned fen lead to the Shepherd. Time slows while you aim a page. A creature keeps the same habits when you bind it, so watch how it hunts. Progress saves in this browser between stops. Reloading restarts an interrupted fight.",
     "credits": [
@@ -270,7 +268,7 @@
     "status": "Prototype",
     "controls": "Desktop · Keyboard",
     "description": "Watch Mother Latch’s eyes. Catch the ball she spits back, then shoot it straight down her throat for the jackpot.",
-    "deployment": "https://mango-sand-0071f951e.4.azurestaticapps.net/",
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/tiltbreaker/",
     "packaged": true,
     "notes": "Every point hurts the monster. Survive three hunts against variants of Mother Latch and spend bone in the workshop between fights. Bolt her jaw onto an outlane to rescue a lost ball, or take the bone instead. Knock down all three targets to light the multiball ramp.",
     "credits": [

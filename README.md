@@ -4,9 +4,9 @@
 
 ## Routing
 
-Azure Front Door Standard serves the public domain. `/*` forwards to the catalog's Azure Static Web Apps hostname. Each more-specific `/<id>/play/*` route goes to a separate HTTPS origin group, with **origin path `/`** to strip the incoming play prefix. Set the origin host header to the target app’s Azure hostname, keep certificate checking enabled and use HTTPS-only forwarding. All routes redirect plain HTTP to HTTPS. Shared edge caching is off; HTML, revision markers and non-fingerprinted assets must never serve stale content after a deploy. Each app supplies its own security headers.
+Azure Front Door Standard serves the public domain. `/*` forwards to the catalog's Azure Static Web Apps hostname. Each `/<id>/play/*` goes to the shared `arcadeblob` origin group. Use the Blob service hostname as both origin and Host header, check its certificate, use HTTPS only, and redirect HTTP. The origin path `/<id>/` maps the remainder into that game’s container. The `BlobGames` rules set security headers and rewrite directory requests to `/index.html`. Front Door caching stays off. The entry page and marker revalidate; versioned releases have long-lived browser caching.
 
-The catalog route's `ArcadePaths` rule adds a slash to bare `/<id>` and `/<id>/play` requests before they reach the origin (the static play redirect is a fallback) so relative assets resolve from the correct directory. Test on the Front Door endpoint, not just the catalog origin, which intentionally does not have the game files. The old standalone sites remain available for their origin-specific browser saves. Games on the arcade share an origin: publish only trusted apps, namespace saves and scope any service workers to their game paths.
+The catalog route’s `ArcadePaths` rules add a trailing slash to `/<id>` and `/<id>/play` before origin lookup, retaining the query. Keep the catalog’s static play redirects as fallback. Use only the arcade links: former standalone origins are retired and their browser saves are not shared. Games on the arcade share an origin: publish only trusted apps, namespace saves and scope any service workers to their game paths.
 
 ## Publishing and verification
 
@@ -16,13 +16,13 @@ The catalog route's `ArcadePaths` rule adds a slash to bare `/<id>` and `/<id>/p
 
 ## Library
 
-The home page defaults to **Last updated** (newest deployment first). Each game’s `build.txt` provides the SHA and the `Last-Modified` header together. This is the game deployment time, not the last commit to the catalog. A redeploy can change it even at the same SHA. Missing dates sort last, with publication date then title as tie breakers. With JavaScript disabled the generated page shows the full catalog by publication date.
+The home page defaults to **Last updated** (newest deployment first). The SHA and release time come from the same uncached `build.txt` response (`x-ms-meta-gameupdated`, falling back to `Last-Modified`). A hosting-only move preserves the previous game release time. Missing dates sort last, with publication date then title as tie breakers. With JavaScript disabled the generated page shows the full catalog by publication date.
 
 `published` in `games.json` is the UTC time of first publication **on the arcade**. The original entries use the first successful catalog deployment that listed them. Keep it fixed when updating a game. `genres` and `mechanics` are arrays of reusable labels; `genre` remains the one-line description. Filter choices come from those arrays. Combine them with title or tag search and share the resulting URL (for example `/?genre=Roguelike&mechanic=Auto-battle`).
 
 ## Add a game
 
-1. Ship a tested, self-contained static build to its own Azure app. Use relative URLs, include the full commit in `/build.txt`, and verify real gameplay under the intended subpath.
-2. Set up the origin group and route described above. Check that the play path serves the same HTML, marker and representative assets as the game origin, without redirecting to it.
-3. Add the `games.json` entry with a unique lowercase ID, deployment origin, `published` (ISO UTC, e.g. `2026-12-24T02:26:19Z`), `genres`, `mechanics`, metadata and controls. Include `repo` only for public source, and `url` only when linking an older standalone site. Extend the `ArcadePaths` match list for both paths. Add the fallback slash redirect to `public/staticwebapp.config.json`, a 16:9 cover in `public/covers/` and a short muted gameplay preview in `public/clips/`.
+1. Ship a tested, self-contained static build to its own Blob container, allowing public blob reads but not listing. Use one managed identity per game with GitHub OIDC restricted to its main branch and a data contributor role scoped to just that container. Use relative URLs, include the full commit in `/build.txt`, and verify real gameplay under the intended subpath.
+2. Reuse the origin group and set up the route described above. Check that the play path serves the same HTML, marker and representative assets as the game origin, without redirecting to it.
+3. Add the `games.json` entry with a unique lowercase ID, deployment origin, `published` (ISO UTC, e.g. `2026-12-24T02:26:19Z`), `genres`, `mechanics`, metadata and controls. Include `repo` only for public source. Extend the `ArcadePaths` match list for both paths. Add the fallback slash redirect to `public/staticwebapp.config.json`, a 16:9 cover in `public/covers/` and a short muted gameplay preview in `public/clips/`.
 4. Test the landing page, preview, game controls, save behavior, badge and deployment SHA through Front Door. Keep the DNS cutover separate from any origin changes.
