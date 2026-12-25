@@ -684,7 +684,7 @@
     "notes": "A single duel for testing sword timing, not a campaign. Click to begin. Tap guard just as a strike lands to turn it back. A red lance means thrust: deflect or step into it. A red crescent means sweep: jump. Strike when the red deathblow mark appears. Use a desktop browser with WebGL 2 and hardware acceleration.",
     "credits": [
       "Three.js · postprocessing · N8AO",
-      "Original procedural character animation and combat simulation",
+      "Blender-built samurai and warden · Procedural animation and cloth simulation",
       "Audio made with ElevenLabs"
     ],
     "keys": [
