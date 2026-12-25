@@ -81,6 +81,16 @@
       "route": "/petalspire/play",
       "redirect": "/petalspire/play/",
       "statusCode": 301
+    },
+    {
+      "route": "/thelongfetch/play",
+      "redirect": "/thelongfetch/play/",
+      "statusCode": 301
+    },
+    {
+      "route": "/perihelion/play",
+      "redirect": "/perihelion/play/",
+      "statusCode": 301
     }
   ]
 }

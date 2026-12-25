@@ -494,5 +494,132 @@
       "Extraction"
     ],
     "published": "2026-12-24T23:47:26Z"
+  },
+  {
+    "id": "thelongfetch",
+    "title": "The Long Fetch",
+    "genre": "Rocket engineering sandbox",
+    "status": "The World’s Longest Throw",
+    "controls": "Desktop · Keyboard and mouse",
+    "description": "Build a rocket for a crew of dogs. Throw a tennis ball so far around Clover that it never hits the ground.",
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/thelongfetch/",
+    "packaged": true,
+    "notes": "Bolt a lower stage onto your starter, roll to the pad and fire the first event. Height alone won’t do it. Build up sideways speed, then use the planner to lift the low point of the ball’s orbit to at least 12.5 km. Try a flight from Pepper’s logbook or beat your last design on cost.",
+    "credits": [
+      "Three.js · Original models built in Blender",
+      "Illustrations made with OpenAI image generation · Sound effects made with ElevenLabs",
+      "Barlow and Barlow Condensed by Jeremy Tribby"
+    ],
+    "keys": [
+      [
+        "Drag / click",
+        "Fit a part to a mount in the hangar"
+      ],
+      [
+        "Enter",
+        "Roll to the pad or commit a planned burn"
+      ],
+      [
+        "Space",
+        "Fire the next event in the launch sequence"
+      ],
+      [
+        "A / D",
+        "Lean left or right"
+      ],
+      [
+        "W / S",
+        "Raise or lower throttle"
+      ],
+      [
+        "X / Z",
+        "Cut the engine or use full throttle"
+      ],
+      [
+        "P / Esc",
+        "Pause and plan a burn"
+      ],
+      [
+        "R twice",
+        "Open the guard, then release the ball"
+      ],
+      [
+        "Tab / wheel",
+        "Toggle planet map or zoom"
+      ],
+      [
+        "F / T / L",
+        "Fast-forward a coast, toggle steering assist or show the last flight path"
+      ],
+      [
+        "M / Backspace",
+        "Mute or abort"
+      ]
+    ],
+    "genres": [
+      "Simulation",
+      "Puzzle"
+    ],
+    "mechanics": [
+      "Building",
+      "Physics",
+      "Orbital flight"
+    ],
+    "published": "2026-12-25T03:18:23Z"
+  },
+  {
+    "id": "perihelion",
+    "title": "Perihelion",
+    "genre": "Stellar pinball",
+    "status": "Playable",
+    "controls": "Keyboard or touch",
+    "description": "Work the night shift at a pinball table orbiting a dying star. Finish five orders and sling the ball around a black hole.",
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/perihelion/",
+    "packaged": true,
+    "notes": "Knock down breakers, ride the ramps and feed the moths before shooting the orrery. Survive the collapse for 45 seconds to see the table rebuild in multiball. Try the Event horizon drill to jump straight to the collapse without a shift log entry.",
+    "credits": [
+      "Three.js · Original models built in Blender",
+      "2D art made with OpenAI Codex · Music, sound and voice made with ElevenLabs",
+      "Marcellus SC and Share Tech Mono"
+    ],
+    "keys": [
+      [
+        "Space",
+        "Hold to pull the plunger, release to launch"
+      ],
+      [
+        "A / D or ← / →",
+        "Left and right flippers"
+      ],
+      [
+        "Q / W / E",
+        "Nudge left, up or right. A third hull warning tilts the table."
+      ],
+      [
+        "P / Esc",
+        "Pause"
+      ],
+      [
+        "R",
+        "Restart while paused"
+      ],
+      [
+        "M",
+        "Mute"
+      ],
+      [
+        "Touch",
+        "Tap either half to flip. Hold and release Launch, or tap Nudge."
+      ]
+    ],
+    "genres": [
+      "Arcade"
+    ],
+    "mechanics": [
+      "Pinball",
+      "Physics",
+      "Multiball"
+    ],
+    "published": "2026-12-25T03:25:52Z"
   }
 ]
