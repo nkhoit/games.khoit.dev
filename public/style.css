@@ -123,8 +123,21 @@ aside a { text-decoration: underline; }
 .tools select { cursor: pointer; }
 .tools input::placeholder { color: var(--muted); font-weight: 400; }
 .feedback { min-height: 48px; display: flex; gap: 16px; align-items: center; font: 600 13px system-ui; color: var(--muted); }
-#clear { background: none; border: 0; color: var(--accent); padding: 10px 0; font: inherit; cursor: pointer; }
-#clear:hover { text-decoration: underline; }
+.ordering #games { visibility: hidden; }
+/* Let dates and revision badges fill their slots without moving the next row. */
+.browse:not([hidden]) ~ #games .dates { display: grid; grid-template-rows: minmax(1.6em, auto) auto; }
+.game .dates span:last-child { grid-row: 2; }
+.game .links [data-build][hidden] {
+  display: block !important; visibility: hidden; margin: 0; white-space: nowrap;
+}
+.game .links [data-build][hidden]::before { content: 'Build 0000000'; display: inline; }
+.game .links [data-build]:not([data-repo]) { font-size: smaller; }
+@media (max-width: 420px) {
+  .feedback { gap: 8px; font-size: 12px; }
+}
+#latest { margin-left: auto; }
+#clear, #latest { background: none; border: 0; color: var(--accent); padding: 10px 0; font: inherit; cursor: pointer; }
+#clear:hover, #latest:hover { text-decoration: underline; }
 #empty { border: 1px dashed var(--edge); border-radius: 10px; padding: 32px 18px; text-align: center; }
 .tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 12px; }
 .tags a { background: var(--panel); border-radius: 5px; padding: 5px 8px; font: 600 12px/1.3 system-ui; color: var(--secondary); }

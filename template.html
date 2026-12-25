@@ -7,7 +7,7 @@
   <title>Khoi’s Arcade</title>
   <link rel="icon" href="/pad.svg">
   <link rel="stylesheet" href="/style.css">
-  <script src="/theme.js"></script>
+  <script src="/theme.js" data-library></script>
   <script type="module" src="/arcade.js"></script>
 </head>
 <body>
@@ -29,7 +29,11 @@
           <option value="title">Title A–Z</option>
         </select></label>
       </div>
-      <div class="feedback"><span role="status" id="count"></span><button id="clear" type="button" hidden>Clear filters</button></div>
+      <div class="feedback">
+        <span role="status" id="count"></span>
+        <button id="clear" type="button" hidden>Clear filters</button>
+        <button id="latest" type="button" title="Apply the latest update order" hidden>Sort latest</button>
+      </div>
     </section>
     <p id="empty" hidden>No games match. Try a different tag or clear the filters.</p>
     <div class="grid" id="games">

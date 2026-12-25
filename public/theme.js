@@ -1,5 +1,11 @@
 // Apply the saved palette before the first paint, including on detail pages.
 (() => {
+  // This script already runs before paint. Fail open if the library module never loads.
+  if (document.currentScript?.hasAttribute('data-library')) {
+    const root = document.documentElement;
+    root.classList.add('ordering');
+    setTimeout(() => root.classList.remove('ordering'), 2000);
+  }
   const key = 'khoit.arcade.theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
   let choice;
