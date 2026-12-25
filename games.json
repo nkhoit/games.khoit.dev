@@ -621,5 +621,119 @@
       "Multiball"
     ],
     "published": "2026-12-25T03:25:52Z"
+  },
+  {
+    "id": "livingdungeon",
+    "title": "The Living Dungeon",
+    "genre": "Dungeon defense roguelike",
+    "status": "Playable",
+    "controls": "Touch, mouse or keyboard",
+    "description": "You are the dungeon. Lure heroes into your rooms, then eat one room per raid. Can you keep them away from your heart?",
+    "notes": "Protect your heart through three raids on the same board. Step one beat at a time or run to the next decision. Preview a bite before committing: a room you eat stays gone. Choose a mutation, grow new organs and watch for thieves who return with your treasure. Your expedition saves in this browser.",
+    "credits": [
+      "Original art generated with OpenAI Codex and adapted to a 60-color palette",
+      "Sound and ambience made with ElevenLabs",
+      "Jacquard 24 and Jersey 20 via Fontsource"
+    ],
+    "keys": [
+      [
+        "Tap or click",
+        "Inspect a hero’s route or preview a room. Choose Devour to commit."
+      ],
+      [
+        "Step / Run",
+        "Advance a beat or continue to the next decision"
+      ],
+      [
+        "Tab / Arrows",
+        "Move between heroes, rooms and controls"
+      ],
+      [
+        "Enter / Esc",
+        "Choose or back out"
+      ],
+      [
+        "Space",
+        "Step with the board focused, or skip an animation"
+      ],
+      [
+        "Menu",
+        "Sound, reduced motion, double speed and expedition options"
+      ]
+    ],
+    "genres": [
+      "Strategy",
+      "Roguelike"
+    ],
+    "mechanics": [
+      "Tower defense",
+      "Turn-based",
+      "Auto-battle"
+    ],
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/livingdungeon/",
+    "packaged": true,
+    "published": "2026-12-25T19:05:35Z"
+  },
+  {
+    "id": "posturebreak",
+    "title": "Posture Break",
+    "genre": "Sword combat sandbox",
+    "status": "Combat tech demo",
+    "controls": "Desktop · Keys & mouse or pad",
+    "description": "One arena, one warden. Deflect his blade, break his posture and land the finishing blow in this real-time combat demo.",
+    "notes": "A single duel for testing sword timing, not a campaign. Click to begin. Tap guard just as a strike lands to turn it back. A red lance means thrust: deflect or step into it. A red crescent means sweep: jump. Strike when the red deathblow mark appears. Use a desktop browser with WebGL 2 and hardware acceleration.",
+    "credits": [
+      "Three.js · postprocessing · N8AO",
+      "Original procedural character animation and combat simulation",
+      "Audio made with ElevenLabs"
+    ],
+    "keys": [
+      [
+        "Click / A",
+        "Begin"
+      ],
+      [
+        "WASD / Left stick",
+        "Move"
+      ],
+      [
+        "Left click / RB",
+        "Attack or deliver a deathblow"
+      ],
+      [
+        "Right click / LB",
+        "Hold to guard, tap at impact to deflect"
+      ],
+      [
+        "Shift / B",
+        "Step, hold to run"
+      ],
+      [
+        "Space / A",
+        "Jump"
+      ],
+      [
+        "Q / R3",
+        "Toggle lock-on"
+      ],
+      [
+        "Esc / Start",
+        "Pause"
+      ],
+      [
+        "R / A",
+        "Fight again after a duel"
+      ]
+    ],
+    "genres": [
+      "Action"
+    ],
+    "mechanics": [
+      "Deflection",
+      "Duels"
+    ],
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/posturebreak/",
+    "packaged": true,
+    "published": "2026-12-25T19:06:37Z"
   }
 ]

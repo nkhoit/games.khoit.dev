@@ -91,6 +91,16 @@
       "route": "/perihelion/play",
       "redirect": "/perihelion/play/",
       "statusCode": 301
+    },
+    {
+      "route": "/posturebreak/play",
+      "redirect": "/posturebreak/play/",
+      "statusCode": 301
+    },
+    {
+      "route": "/livingdungeon/play",
+      "redirect": "/livingdungeon/play/",
+      "statusCode": 301
     }
   ]
 }
