@@ -425,5 +425,74 @@
       "Resource management"
     ],
     "published": "2026-12-24T19:29:59Z"
+  },
+  {
+    "id": "petalspire",
+    "title": "Petalspire",
+    "genre": "Turn-based dungeon RPG",
+    "status": "First ascent",
+    "controls": "Desktop · Keyboard or mouse",
+    "description": "A spark kitten is rattling the seed box. Take it up the tower, bring an egg home and turn a ruined station into your next starting point.",
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/petalspire/",
+    "packaged": true,
+    "notes": "Meet Mira at the dark clinic and raise familiars on the ranch. In the tower, preview a discharge before you let it jump through water: your friends can get caught in it too. Reach the stairs to bring everything home, or open a recall petal and choose just one find. Rebuild the station on the fourth floor to start your next climb higher up.",
+    "credits": [
+      "Three.js · TypeScript · meshoptimizer",
+      "Models and animation made in Blender · Portraits and brush textures made with Codex",
+      "Original music and effects synthesized in the browser with Web Audio"
+    ],
+    "keys": [
+      [
+        "WASD / arrows / click",
+        "Walk, or move into an enemy to strike"
+      ],
+      [
+        "E / Enter",
+        "Interact in town"
+      ],
+      [
+        "X / Space",
+        "Explore or wait in the tower"
+      ],
+      [
+        "F / M",
+        "Aim a familiar’s ability or give Mira an order"
+      ],
+      [
+        "T / R",
+        "Throw an item or use a remedy"
+      ],
+      [
+        "1–5 / Delete",
+        "Select an item or leave it on the floor"
+      ],
+      [
+        "G / H",
+        "Use the stairs or open the station counter"
+      ],
+      [
+        "V",
+        "Recall with one find"
+      ],
+      [
+        "Enter / Esc",
+        "Confirm or cancel"
+      ],
+      [
+        "Menu",
+        "Sound, controls and save export or import"
+      ]
+    ],
+    "genres": [
+      "RPG",
+      "Strategy",
+      "Roguelike"
+    ],
+    "mechanics": [
+      "Turn-based",
+      "Creature collecting",
+      "Extraction"
+    ],
+    "published": "2026-12-24T23:47:26Z"
   }
 ]

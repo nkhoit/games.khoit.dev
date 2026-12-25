@@ -76,6 +76,11 @@
       "route": "/lastritesexpress/play",
       "redirect": "/lastritesexpress/play/",
       "statusCode": 301
+    },
+    {
+      "route": "/petalspire/play",
+      "redirect": "/petalspire/play/",
+      "statusCode": 301
     }
   ]
 }
