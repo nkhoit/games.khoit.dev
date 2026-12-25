@@ -33,6 +33,16 @@ test('browser library orders live releases independently of first publication an
   for (const stamp of [null, '', 'bogus']) assert.equal(updatedAt(stamp), null);
 });
 
+test('only reuse an exact permutation of the current game IDs', async () => {
+  const { cachedOrder } = await import('../public/library.js');
+  const ids = ['a','b','c'];
+  assert.deepEqual(cachedOrder('["c","a","b"]', ids), ['c','a','b']);
+  for (const bad of [null, '{', 'null', '{}', '["c","b"]', '["a","a","c"]',
+    '["a","b","retired"]', '["a","b","c","d"]']) {
+    assert.equal(cachedOrder(bad, ids), null);
+  }
+});
+
 test('genre and mechanic intersect with free text and can be cleared', async () => {
   const { matches } = await import('../public/library.js');
   const game = {title:'The Last Summoner', genre:'Real-time deckbuilder', genres:['Strategy', 'Roguelike'], mechanics:['Auto-battle', 'Deckbuilding']};

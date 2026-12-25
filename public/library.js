@@ -5,6 +5,16 @@ export function updatedAt(header, releaseTime) {
   return Number.isFinite(time) ? time : null;
 }
 
+// Only cache positions, never builds or timestamps. A changed roster starts fresh.
+export function cachedOrder(raw, ids) {
+  try {
+    const order = JSON.parse(raw);
+    if (!Array.isArray(order) || order.length !== ids.length) return null;
+    const remaining = new Set(ids);
+    return order.every(id => remaining.delete(id)) ? order : null;
+  } catch { return null; }
+}
+
 export function ordering(sort) {
   return (a, b) => {
     const title = a.title.localeCompare(b.title, 'en');

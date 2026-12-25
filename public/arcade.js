@@ -1,4 +1,4 @@
-import { matches, ordering, updatedAt } from './library.js';
+import { cachedOrder, matches, ordering, updatedAt } from './library.js';
 
 const hover = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
 for (const card of document.querySelectorAll('.game')) {
@@ -107,11 +107,25 @@ function setupLibrary(panel) {
   options(genre, 'genres');
   options(mechanic, 'mechanics');
 
+  const cacheKey = 'khoit.arcade.updatedOrder';
+  const latest = panel.querySelector('#latest');
+  const byId = new Map(rows.map(row => [row.el.id, row.el]));
+  const root = document.documentElement;
+  let updatedOrder;
+  try { updatedOrder = cachedOrder(localStorage.getItem(cacheKey), [...byId.keys()]); }
+  catch { /* Storage is optional. */ }
+
+  function sorted(key) {
+    return [...rows].sort(ordering(key)).map(row => row.el.id);
+  }
   function reorder() {
-    rows.sort(ordering(sort.value));
-    for (const [i, row] of rows.entries()) {
-      if (grid.children[i] !== row.el) grid.insertBefore(row.el, grid.children[i]);
+    const order = sort.value === 'updated' && updatedOrder ? updatedOrder : sorted(sort.value);
+    for (const [i, id] of order.entries()) {
+      const el = byId.get(id);
+      if (grid.children[i] !== el) grid.insertBefore(el, grid.children[i]);
     }
+    latest.hidden = true;
+    root.classList.remove('ordering');
   }
   function filter() {
     const fields = { genre: genre.value, mechanic: mechanic.value, q: search.value };
@@ -144,9 +158,12 @@ function setupLibrary(panel) {
       field.value = params.get(field.id) || '';
       if (field.selectedIndex < 0) field.selectedIndex = 0;
     }
-    reorder();
     filter();
   }
+  latest.addEventListener('click', () => {
+    reorder();
+    sort.focus({ preventScroll: true });
+  });
   search.addEventListener('input', change);
   for (const field of [genre, mechanic]) field.addEventListener('change', change);
   sort.addEventListener('change', () => { reorder(); change(); });
@@ -168,8 +185,25 @@ function setupLibrary(panel) {
   restore();
   panel.hidden = false;
   window.addEventListener('pageshow', e => { if (e.persisted) restore(); });
+  if (sort.value !== 'updated' || (updatedOrder && root.classList.contains('ordering'))) {
+    reorder();
+  } else {
+    // Cold visit: let the first response settle, but never wait for slow fallbacks.
+    setTimeout(() => {
+      if (root.classList.contains('ordering')) reorder();
+    }, 750);
+  }
   releases.then(() => {
     for (const row of rows) row.updated = updatedAt(row.el.querySelector('.updated time').dateTime);
-    if (sort.value === 'updated') reorder();
+    if (rows.every(row => row.updated !== null)) {
+      updatedOrder = sorted('updated');
+      try { localStorage.setItem(cacheKey, JSON.stringify(updatedOrder)); }
+      catch { /* Keep the in-memory order. */ }
+    } else if (!updatedOrder) {
+      updatedOrder = sorted('updated');
+    }
+    if (sort.value !== 'updated') return;
+    if (root.classList.contains('ordering')) reorder();
+    else latest.hidden = updatedOrder.every((id, i) => grid.children[i].id === id);
   });
 }
