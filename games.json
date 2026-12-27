@@ -735,5 +735,63 @@
     "deployment": "https://khoitgamesprod.blob.core.windows.net/posturebreak/",
     "packaged": true,
     "published": "2026-12-25T19:06:37Z"
+  },
+  {
+    "id": "windmillheights",
+    "title": "Windmill Heights",
+    "genre": "Anime fantasy tower defense",
+    "status": "First playable level",
+    "controls": "Touch, mouse or keyboard",
+    "description": "Eight waves are coming up the road. Combine three towers, draft augments that change how they fight, and stop Goldhorn before it reaches the gate.",
+    "notes": "This is the first level, playable from start to finish. Pick a tower, then a star stone beside the road. You can take a tower back for a full refund until the wave starts. Choose an augment after waves 1, 3 and 5. Resting towers store bonus shots, and Aria’s Overdrive refills them all once a wave. Runs are not saved, so finish in one sitting: a winning run is about five minutes of battle at normal speed.",
+    "credits": [
+      "Original art generated with ImageGen",
+      "Original generated music and cues · Synthesized combat sounds",
+      "Marcellus and Alegreya Sans, SIL Open Font License"
+    ],
+    "keys": [
+      [
+        "Tap or click",
+        "Choose a tower card, then a star stone. Select a tower to upgrade or sell it."
+      ],
+      [
+        "1 / 2 / 3",
+        "Choose a tower"
+      ],
+      [
+        "U / X",
+        "Upgrade or sell the selected tower"
+      ],
+      [
+        "Enter",
+        "Start the wave"
+      ],
+      [
+        "Space",
+        "Overdrive"
+      ],
+      [
+        "F",
+        "Change speed"
+      ],
+      [
+        "P / Esc",
+        "Pause, build summary and restart"
+      ],
+      [
+        "M",
+        "Sound"
+      ]
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "mechanics": [
+      "Tower defense",
+      "Upgrades"
+    ],
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/windmillheights/",
+    "packaged": true,
+    "published": "2026-12-27T03:46:00Z"
   }
 ]

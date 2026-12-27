@@ -101,6 +101,11 @@
       "route": "/livingdungeon/play",
       "redirect": "/livingdungeon/play/",
       "statusCode": 301
+    },
+    {
+      "route": "/windmillheights/play",
+      "redirect": "/windmillheights/play/",
+      "statusCode": 301
     }
   ]
 }
