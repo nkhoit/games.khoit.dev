@@ -793,5 +793,53 @@
     "deployment": "https://khoitgamesprod.blob.core.windows.net/windmillheights/",
     "packaged": true,
     "published": "2026-12-27T03:46:00Z"
+  },
+  {
+    "id": "laneships",
+    "title": "Lane Ships",
+    "genre": "Spaceship building roguelike",
+    "status": "First three fights",
+    "controls": "Touch, mouse or keyboard",
+    "description": "Build a ship out of scrap and take it into a fight. Your layout does the aiming, so slide between lanes to choose what you hit, then rebuild from whatever is left.",
+    "notes": "This is an early test of the fight and the rebuilding, with three captains to beat. Fit at least two loose parts before you launch. Generators and ammo help the guns they touch, and anything cut off from your cockpit drifts away. After a win, take one part from the wreck. Runs are not saved, so finish in one sitting.",
+    "credits": [
+      "Three.js · Original pixel art drawn in Aseprite",
+      "Sound effects made with OpenAI Sound",
+      "Jersey 10, SIL Open Font License"
+    ],
+    "keys": [
+      [
+        "Drag",
+        "Fit a part. Tap or click it twice to turn it."
+      ],
+      [
+        "Arrows / Enter / R",
+        "Move, lift or drop, and turn a part"
+      ],
+      [
+        "Left / Right or A / D",
+        "Change lanes. On touch, use the arrow buttons or either side of the field."
+      ],
+      [
+        "Space / P",
+        "Pause"
+      ],
+      [
+        "M",
+        "Sound"
+      ]
+    ],
+    "genres": [
+      "Roguelike",
+      "Strategy"
+    ],
+    "mechanics": [
+      "Inventory",
+      "Auto-battle",
+      "Building"
+    ],
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/laneships/",
+    "packaged": true,
+    "published": "2026-12-28T02:27:28Z"
   }
 ]
