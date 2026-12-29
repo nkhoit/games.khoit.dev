@@ -111,6 +111,11 @@
       "route": "/laneships/play",
       "redirect": "/laneships/play/",
       "statusCode": 301
+    },
+    {
+      "route": "/vesperfall/play",
+      "redirect": "/vesperfall/play/",
+      "statusCode": 301
     }
   ]
 }

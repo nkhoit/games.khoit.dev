@@ -845,5 +845,70 @@
     "deployment": "https://khoitgamesprod.blob.core.windows.net/laneships/",
     "packaged": true,
     "published": "2026-12-28T02:27:28Z"
+  },
+  {
+    "id": "vesperfall",
+    "title": "Vesperfall",
+    "genre": "Dark fantasy action RPG",
+    "status": "Boss duel",
+    "controls": "Keyboard and mouse",
+    "description": "Face Vael beneath a dying sun. Catch his greatsword on your shield, roll through a swing and slip in a cut before he turns. You have three Sunflasks to last both phases.",
+    "notes": "Play on a desktop with WebGL 2 enabled. Move or attack to start the duel. A guard just before a sword strike can stagger Vael. When a burning circle appears on the stone, get clear of it. Press Esc to change the graphics preset. The browser remembers your settings. Each duel starts fresh.",
+    "credits": [
+      "Built with Three.js",
+      "Armor adapted from Grab3D models (CC0)",
+      "Statue and mossy rock scans by Poly Haven (CC0)",
+      "Sound effects made with ElevenLabs",
+      "Cinzel, SIL Open Font License"
+    ],
+    "keys": [
+      [
+        "W A S D / Shift",
+        "Move / hold to sprint"
+      ],
+      [
+        "Left click or J",
+        "Light attack"
+      ],
+      [
+        "F or middle click",
+        "Heavy attack"
+      ],
+      [
+        "Right click or K",
+        "Hold to guard or time a parry"
+      ],
+      [
+        "Space",
+        "Roll in the direction of movement, or back from a standstill"
+      ],
+      [
+        "Q",
+        "Drink a Sunflask"
+      ],
+      [
+        "Esc",
+        "Pause and graphics settings"
+      ],
+      [
+        "P",
+        "Photo mode"
+      ],
+      [
+        "M",
+        "Sound"
+      ]
+    ],
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "mechanics": [
+      "Duels",
+      "Deflection"
+    ],
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/vesperfall/",
+    "packaged": true,
+    "published": "2026-12-29T22:38:23Z"
   }
 ]
