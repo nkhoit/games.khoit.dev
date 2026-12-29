@@ -798,16 +798,24 @@
     "id": "laneships",
     "title": "Lane Ships",
     "genre": "Spaceship building roguelike",
-    "status": "First three fights",
+    "status": "Six-fight runs",
     "controls": "Mouse and keyboard",
-    "description": "Build a ship out of scrap and take it into a fight. Your layout does the aiming, so move up and down to choose what you hit, then rebuild from whatever is left.",
-    "notes": "This is an early test of the building and fighting, with three captains to beat. It's made for a wide PC screen. Generators and ammo help the guns they touch, and anything cut off from your cockpit drifts away. You can store three moves and use them back to back. After a win, take one part from the wreck. Runs are not saved, so finish in one sitting.",
+    "description": "Pick a captain and take their ship straight into a fight. Your layout does the aiming, so move left and right to choose what you hit, then bolt on a part from every ship you beat.",
+    "notes": "This is an early test with three captains to play and six fights to win. It's made for a wide PC screen. Generators and ammo help the guns they touch, and anything cut off from your cockpit drifts away. You can store three moves and use them back to back. After a win, your ship is rebuilt and you take one part from the wreck. Runs are not saved, so finish in one sitting.",
     "credits": [
-      "Ships and effects drawn in code",
+      "Captains, ships and effects drawn in code",
       "Sound effects made with OpenAI Sound",
       "Barlow Semi Condensed, SIL Open Font License"
     ],
     "keys": [
+      [
+        "1 / 2 / 3",
+        "Pick a captain. You can also click one."
+      ],
+      [
+        "A / D or Left / Right",
+        "Move your ship. You can also click to the left or right of it."
+      ],
       [
         "Drag or click",
         "Pick up a part, then place it"
@@ -815,10 +823,6 @@
       [
         "R / Right-click / Wheel",
         "Turn the part you're holding"
-      ],
-      [
-        "W / S or Up / Down",
-        "Move your ship. You can also click above or below it."
       ],
       [
         "Space",
