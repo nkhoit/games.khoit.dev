@@ -1,15 +1,21 @@
 // A game requests this once after it enters play, never just for viewing the menu.
 (() => {
   try {
-    const path = /^\/([a-z0-9-]+)\/play\/(?:releases\/([a-f0-9]{40})\/index\.html)?$/.exec(location.pathname);
+    const path = /^\/([a-z0-9-]+)\/play\/(?:releases\/([a-f0-9]{40}|current)\/index\.html)?$/.exec(location.pathname);
     const game = path?.[1];
     const build = document.currentScript?.dataset.build;
     if (!game || !/^[a-f0-9]{40}$/.test(build) || location.origin !== 'https://games.khoit.dev' ||
         navigator.webdriver || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
-    // Unreal runs in a same-origin release frame. Measure resources there,
-    // and never count a direct visit to an old release or an unrelated embed.
-    if (path[2] && (path[2] !== build || parent === window || parent.location.origin !== location.origin ||
-        parent.location.pathname !== '/' + game + '/play/')) return;
+    // Only a game launched by its own same-origin parent can report a frame.
+    // Breakwater pins its build in the frame itself. During a publish the
+    // library's build.txt can legitimately describe a different session.
+    if (path[2]) {
+      if (parent === window || parent.location.origin !== location.origin ||
+          parent.location.pathname !== '/' + game + '/play/') return;
+      if (path[2] === 'current') {
+        if (game !== 'breakwater' || document.querySelector('meta[name="breakwater-build"]')?.content !== build) return;
+      } else if (path[2] !== build) return;
+    }
     const started = performance.now();
     const key = `khoit.arcade.played.${game}`;
     let back = false;
