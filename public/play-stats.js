@@ -20,8 +20,18 @@
     }).catch(() => {});
     const files = [...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')]
       .filter(x => x.name.startsWith(location.origin + '/' + game + '/play/') && x.transferSize > 0);
+    let bytes = files.reduce((sum,x)=>sum+x.transferSize,0);
+    // Unreal's worker fetches the game outside the frame's resource timeline.
+    // Its wire counter excludes cache hits. The two measurements can overlap.
+    if (game === 'breakwater' && path[2]) {
+      const boot = window.ueBootDownload;
+      if (Number.isSafeInteger(boot?.total) && boot.total > 0 && boot.total <= 512000000 &&
+          Number.isFinite(boot.netBytes) && boot.netBytes > 0 && boot.netBytes <= boot.total + 1) {
+        bytes = Math.max(bytes, Math.min(boot.total, Math.round(boot.netBytes)));
+      }
+    }
     send({type:'start', back, touch:matchMedia('(pointer: coarse)').matches,
-      requests:files.length, bytes:files.reduce((sum,x)=>sum+x.transferSize,0)});
+      requests:files.length, bytes});
     let sent = false;
     function finish() {
       if (sent) return;

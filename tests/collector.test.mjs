@@ -5,14 +5,15 @@ import { readFileSync } from 'node:fs';
 const script = readFileSync('public/play-stats.js','utf8');
 function run(pref={}, prior=false, frame=null){
   const events=[],listeners={};
-  const ctx={location:{origin:'https://games.khoit.dev',pathname:'/deadvan/play/'},localStorage:{getItem:()=>prior?'1':null,setItem:()=>{}},
-    performance:{now:()=>12500,getEntriesByType:type=>type==='resource'?[{name:'https://games.khoit.dev/deadvan/play/a.js',transferSize:123},{name:'https://third.party',transferSize:47}]:[]},
+  const launch='/' + (frame?.game ?? 'deadvan') + '/play/';
+  const ctx={location:{origin:'https://games.khoit.dev',pathname:launch},localStorage:{getItem:()=>prior?'1':null,setItem:()=>{}},
+    performance:{now:()=>12500,getEntriesByType:type=>type==='resource'?[{name:'https://games.khoit.dev'+launch+'a.js',transferSize:123},{name:'https://third.party',transferSize:47}]:[]},
     navigator:pref,document:{currentScript:{dataset:{build:'a'.repeat(40)}},visibilityState:'visible',addEventListener:(k,fn)=>listeners[k]=fn},
     matchMedia:()=>({matches:true}), addEventListener:(k,fn)=>listeners[k]=fn,
     fetch:(url,o)=>{events.push([url,JSON.parse(o.body)]);return Promise.resolve()}};
   if (frame) {
-    ctx.window = {};
-    ctx.parent = frame.direct ? ctx.window : {location:{origin:frame.origin ?? ctx.location.origin, pathname:frame.launch ?? '/deadvan/play/'}};
+    ctx.window = {ueBootDownload:frame.boot};
+    ctx.parent = frame.direct ? ctx.window : {location:{origin:frame.origin ?? ctx.location.origin, pathname:frame.launch ?? launch}};
     ctx.location.pathname += 'releases/' + (frame.sha ?? 'a'.repeat(40)) + '/index.html';
   }
   vm.runInNewContext(script,ctx);ctx.performance.now=()=>33500;ctx.document.visibilityState='hidden';listeners.visibilitychange?.();listeners.pagehide?.();return events;
@@ -29,4 +30,17 @@ test('a versioned frame reports its actual transfers only inside its own launch 
     assert.deepEqual(run({},false,frame),[]);
   for (const pref of [{doNotTrack:'1'},{globalPrivacyControl:true},{webdriver:true}])
     assert.deepEqual(run(pref,false,{}),[]);
+});
+test('Breakwater includes cold worker downloads without adding them twice or charging a cached visit',()=>{
+  const frame = {game:'breakwater',launch:'/breakwater/play/',boot:{netBytes:113000000.3,total:114000000}};
+  const sample = run({},false,frame)[0][1];
+  assert.equal(sample.bytes,113000000);
+  assert.equal(sample.requests,1);
+  assert.equal(run({},false,{boot:frame.boot})[0][1].bytes,123);
+  for (const boot of [undefined,{netBytes:0,total:114000000},{netBytes:121,total:140},
+    {netBytes:300,total:125},{netBytes:700000000,total:700000000},{netBytes:NaN,total:123}]) {
+    assert.equal(run({},false,{...frame,boot})[0][1].bytes,123);
+  }
+  for (const pref of [{doNotTrack:'1'},{globalPrivacyControl:true},{webdriver:true}])
+    assert.deepEqual(run(pref,false,frame),[]);
 });
