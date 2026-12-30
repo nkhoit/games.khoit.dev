@@ -8,6 +8,12 @@ Azure Front Door Standard serves the public domain. `/*` forwards to `catalogweb
 
 The catalog route’s `ArcadePaths` rules add a trailing slash to `/<id>` and `/<id>/play` before origin lookup, retaining the query. Test the redirects through Front Door rather than the bare Blob origin. Use only the arcade links: former standalone origins are retired and their browser saves are not shared. Games on the arcade share an origin: publish only trusted apps, namespace saves and scope any service workers to their game paths.
 
+### Breakwater
+
+Only `/breakwater/play/*` uses the dedicated `BreakwaterWeb` rules. The game needs cross-origin isolation for WebAssembly threads. The launcher opens a same-origin frame under `releases/<game-sha>/`. Only the framed document permits the in-memory WebAudio module. Preserve the origin’s Brotli encoding for JavaScript and WebAssembly, and leave Unreal’s data ranges uncompressed. Keep the launcher and build marker uncached. The service worker is scoped to that release.
+
+Check that the launcher and frame both report `crossOriginIsolated`, that a range request for the large `.ucas` returns the exact requested bytes with status 206, and that the hangar, audio and pilot save work on the public domain. Game builds publish independently of this repository.
+
 ## Publishing and verification
 
 - Push `main` or dispatch **Publish arcade** to update catalog content. A manual run on a branch tests and builds without deploying. Publish `catalog-blob/` with a main-only OIDC identity scoped to `$web` (`ARCADE_BLOB_CLIENT_ID`, `ARCADE_BLOB_TENANT_ID`, `ARCADE_BLOB_SUBSCRIPTION`). `catalog-service/` and `api/` use the Free app deployment token and its direct `ARCADE_URL`. The public publisher verifies assets before entry pages and publishes the build marker last. No game repository access is required.

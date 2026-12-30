@@ -38,6 +38,11 @@
       "rewrite": "/api/builds"
     },
     {
+      "route": "/breakwater/play",
+      "redirect": "/breakwater/play/",
+      "statusCode": 301
+    },
+    {
       "route": "/zerogravity/play",
       "redirect": "/zerogravity/play/",
       "statusCode": 301

@@ -1,5 +1,93 @@
 [
   {
+    "id": "breakwater",
+    "title": "Breakwater",
+    "genre": "Third-person mech combat",
+    "status": "WebGPU preview",
+    "description": "Hold Port Kestrel in Rook 09. Boost under a gunship, break its armor with seekers, then close in for a two-hit plasma cut.",
+    "controls": "Desktop · Keys + mouse or pad",
+    "notes": "Use desktop Chrome or Edge with WebGPU and hardware acceleration. The first visit downloads about 110 MiB. Press Enter to deploy, or select Mission and switch to Flight Drill for a guided first flight. Five sorties include a night duel and a carrier assault. Your loadout and best grades stay in this browser.",
+    "credits": [
+      "Unreal Engine 5.9 · C++, WebAssembly and WebGPU",
+      "Original articulated machines and harbor scenery built with Python, Blender and the Foundry importer",
+      "Procedural motion and weapon effects · Original score and radio voices made with OpenAI Sound"
+    ],
+    "keys": [
+      [
+        "Enter / A",
+        "Select or deploy"
+      ],
+      [
+        "WASD / Left stick",
+        "Move or strafe"
+      ],
+      [
+        "Mouse / Right stick",
+        "Aim and orbit"
+      ],
+      [
+        "Shift / LB",
+        "Quick boost in the direction of travel"
+      ],
+      [
+        "Space / A",
+        "Climb and hover"
+      ],
+      [
+        "C / B",
+        "Dive"
+      ],
+      [
+        "Q / R3",
+        "Toggle target lock"
+      ],
+      [
+        "Wheel or T / D-pad ← →",
+        "Cycle targets"
+      ],
+      [
+        "Left click / RT",
+        "Fire primary weapon"
+      ],
+      [
+        "Right click / LT",
+        "Launch seekers"
+      ],
+      [
+        "E / RB",
+        "Slash, then tap again on contact"
+      ],
+      [
+        "R / X",
+        "Repair armor"
+      ],
+      [
+        "F / Y",
+        "Overdrive"
+      ],
+      [
+        "P / Start",
+        "Pause or resume"
+      ],
+      [
+        "F2 / View",
+        "Photo mode · X on keyboard saves a photo"
+      ]
+    ],
+    "genres": [
+      "Action",
+      "Arcade"
+    ],
+    "mechanics": [
+      "Boost",
+      "Duels",
+      "Target lock"
+    ],
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/breakwater/",
+    "packaged": true,
+    "published": "2026-12-30T01:55:49Z"
+  },
+  {
     "id": "zerogravity",
     "title": "Zerogravity",
     "genre": "Anti-gravity racing",
