@@ -121,6 +121,11 @@
       "route": "/vesperfall/play",
       "redirect": "/vesperfall/play/",
       "statusCode": 301
+    },
+    {
+      "route": "/slaughter/play",
+      "redirect": "/slaughter/play/",
+      "statusCode": 301
     }
   ]
 }

@@ -1,5 +1,63 @@
 [
   {
+    "id": "slaughter",
+    "title": "Slaughter",
+    "genre": "Word puzzle",
+    "status": "Complete",
+    "description": "You signed the devil's contract. Cross out letters, in your own blood, until each clause says something you can live with. An early grave can be an early rave.",
+    "controls": "Mouse, touch or keyboard",
+    "notes": "There are sixteen clauses. You can only take letters away, and each clause gives you only so many drops of blood. If you're stuck, listen to what he says, or press Hint. There are 72 endings to find, and more than half of them are bad for you. Your progress stays in this browser.",
+    "credits": [
+      "Rules, drawing and music written entirely in Blood, compiled to WebAssembly",
+      "Woodcuts made with OpenAI image generation, then carved into code",
+      "Letters from IM Fell English by Igino Marini, SIL Open Font License",
+      "Music after La Folia, traditional"
+    ],
+    "keys": [
+      [
+        "Click or tap a letter",
+        "Cross it out. Do it again to take it back."
+      ],
+      [
+        "Click Sign",
+        "Sign the clause as it now reads"
+      ],
+      [
+        "Arrow keys / Space",
+        "Pick a letter and cross it out"
+      ],
+      [
+        "Enter",
+        "Sign, or go on"
+      ],
+      [
+        "Backspace",
+        "Take back the last one"
+      ],
+      [
+        "H",
+        "Hint"
+      ],
+      [
+        "Esc",
+        "Contents"
+      ],
+      [
+        "M",
+        "Sound"
+      ]
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "mechanics": [
+      "Choices"
+    ],
+    "deployment": "https://khoitgamesprod.blob.core.windows.net/slaughter/",
+    "packaged": true,
+    "published": "2026-12-30T06:39:23Z"
+  },
+  {
     "id": "breakwater",
     "title": "Breakwater",
     "genre": "Third-person mech combat",
