@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GAME_NAME</title>
+<meta name="description" content="GAME_LINE">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1612">
+<meta name="build" content="BUILD_SHA">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<link rel="preload" href="game.wasm" as="fetch" type="application/wasm" crossorigin>
+<script type="module" src="play.js"></script>
+</head>
+<body>
+<canvas id="page" tabindex="0" role="application" aria-label="GAME_NAME. GAME_LINE"></canvas>
+<p id="said" aria-live="polite"></p>
+<p id="trouble" role="alert" hidden></p>
+<small id="build"></small>
+</body>
+</html>
