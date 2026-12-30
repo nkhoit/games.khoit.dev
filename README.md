@@ -16,6 +16,12 @@ The fixed frame at `/breakwater/play/releases/current/index.html` keeps one work
 
 Check that the launcher and frame both report `crossOriginIsolated`, that a range request for the large `.ucas` returns the exact requested bytes with status 206, and that the hangar, audio and pilot save work on the public domain. Game builds publish independently of this repository.
 
+### Games written in Blood
+
+`blood/` is a player for games written entirely in [Blood](https://github.com/anomalyco/blood). A game's repository holds only `.blood` files and a workflow that checks out this folder, so its pictures, text and sound all come from one `game.wasm`. `page/` supplies the canvas, input, audio thread and saves. `build.mjs` runs the game's own tests and writes the static files, `check.mjs` plays them in Chrome under the arcade's policy, and `publish.py` puts them in the game's container.
+
+A game exports `game_size`, `game_start`, `game_fit`, `game_point`, `game_key`, `game_frame`, `game_cue`, `game_save`, `game_text`, `game_about`, `game_icon`, `sound_size`, `sound_start`, `sound_cue` and `sound_play`, all reachable from `game_root`. `check.mjs` follows Slaughter's opening; give a second game its own script. Changing `blood/` changes nothing online until a game publishes again.
+
 ## Publishing and verification
 
 - Push `main` or dispatch **Publish arcade** to update catalog content. A manual run on a branch tests and builds without deploying. Publish `catalog-blob/` with a main-only OIDC identity scoped to `$web` (`ARCADE_BLOB_CLIENT_ID`, `ARCADE_BLOB_TENANT_ID`, `ARCADE_BLOB_SUBSCRIPTION`). `catalog-service/` and `api/` use the Free app deployment token and its direct `ARCADE_URL`. The public publisher verifies assets before entry pages and publishes the build marker last. No game repository access is required.
