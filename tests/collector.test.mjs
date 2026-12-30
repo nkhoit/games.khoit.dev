@@ -13,6 +13,8 @@ function run(pref={}, prior=false, frame=null){
     fetch:(url,o)=>{events.push([url,JSON.parse(o.body)]);return Promise.resolve()}};
   if (frame) {
     ctx.window = {ueBootDownload:frame.boot};
+    ctx.document.querySelector = name => name === 'meta[name="breakwater-build"]' && frame.meta
+      ? {content:frame.meta} : null;
     ctx.parent = frame.direct ? ctx.window : {location:{origin:frame.origin ?? ctx.location.origin, pathname:frame.launch ?? launch}};
     ctx.location.pathname += 'releases/' + (frame.sha ?? 'a'.repeat(40)) + '/index.html';
   }
@@ -30,6 +32,19 @@ test('a versioned frame reports its actual transfers only inside its own launch 
     assert.deepEqual(run({},false,frame),[]);
   for (const pref of [{doNotTrack:'1'},{globalPrivacyControl:true},{webdriver:true}])
     assert.deepEqual(run(pref,false,{}),[]);
+});
+test('only the fixed Breakwater frame can report its own embedded revision',()=>{
+  const base={game:'breakwater',sha:'current',meta:'a'.repeat(40),boot:{netBytes:1048576,total:110000000}};
+  const valid=run({},false,base);
+  assert.equal(valid.length,2);
+  assert.equal(valid[0][1].bytes,1048576);
+  assert.equal(valid[0][1].build,base.meta);
+  assert.deepEqual(valid,run({},false,{...base,sha:base.meta}));
+  for(const change of [{direct:true},{origin:'https://other.invalid'},{launch:'/elsewhere/play/'},
+    {game:'deadvan'},{sha:'latest'},{meta:undefined},{meta:'bad'},{meta:'b'.repeat(40)}])
+    assert.deepEqual(run({},false,{...base,...change}),[]);
+  for(const pref of [{doNotTrack:'1'},{globalPrivacyControl:true},{webdriver:true}])
+    assert.deepEqual(run(pref,false,base),[]);
 });
 test('Breakwater includes cold worker downloads without adding them twice or charging a cached visit',()=>{
   const frame = {game:'breakwater',launch:'/breakwater/play/',boot:{netBytes:113000000.3,total:114000000}};
